@@ -1,0 +1,43 @@
+// After `vite build`, render each route to static HTML so crawlers that
+// don't run JavaScript (Bing, LinkedIn, WhatsApp) see real content and
+// unique titles/descriptions per page.
+import fs from "node:fs";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+
+const root = process.cwd();
+const dist = path.join(root, "dist");
+const { render, PAGE_META, ROUTES, SITE_URL } = await import(
+  pathToFileURL(path.join(root, "dist-ssr/entry-server.js")).href
+);
+
+const template = fs.readFileSync(path.join(dist, "index.html"), "utf8");
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+
+function setMeta(html, attr, key, value) {
+  const re = new RegExp(`(<meta\\s+${attr}="${key}"\\s+content=")[^"]*(")`, "s");
+  if (!re.test(html)) throw new Error(`meta ${attr}=${key} not found in index.html`);
+  return html.replace(re, `$1${esc(value)}$2`);
+}
+
+for (const route of ROUTES) {
+  const { title, description } = PAGE_META[route];
+  const url = route === "/" ? `${SITE_URL}/` : `${SITE_URL}${route}`;
+  let html = template;
+  html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`);
+  html = html.replace(/(<meta\s+name="description"\s+content=")[^"]*(")/s, `$1${esc(description)}$2`);
+  html = html.replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`);
+  html = setMeta(html, "property", "og:title", title);
+  html = setMeta(html, "property", "og:description", description);
+  html = setMeta(html, "property", "og:url", url);
+  html = setMeta(html, "name", "twitter:title", title);
+  html = setMeta(html, "name", "twitter:description", description);
+  html = html.replace('<div id="root"></div>', `<div id="root">${render(route)}</div>`);
+  if (!html.includes(`<title>${esc(title)}</title>`)) throw new Error(`title not set for ${route}`);
+
+  const file = route === "/" ? "index.html" : `${route.slice(1)}.html`;
+  fs.writeFileSync(path.join(dist, file), html);
+  console.log(`prerendered ${route} -> dist/${file}`);
+}
+
+fs.rmSync(path.join(root, "dist-ssr"), { recursive: true, force: true });
