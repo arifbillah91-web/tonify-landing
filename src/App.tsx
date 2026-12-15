@@ -782,24 +782,13 @@ function Home() {
   );
 }
 
-export default function App() {
-  const path = window.location.pathname.replace(/\/+$/, "") || "/";
+export default function App({ path }: { path: string }) {
   const pages: Record<string, () => JSX.Element> = {
     "/privacy": PrivacyPage,
     "/terms": TermsPage,
     "/contact": ContactPage,
   };
   const Page = pages[path];
-  useEffect(() => {
-    const meta: Record<string, string> = {
-      "/privacy": "Privacy Policy | Tonify",
-      "/terms": "Terms of Use | Tonify",
-      "/contact": "Contact Tonify | Get a Free Sample",
-    };
-    if (Page) document.title = meta[path];
-    const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.setAttribute("href", `https://www.tonifyai.com${Page ? path : "/"}`);
-  }, [Page, path]);
   if (!Page) return <Home />;
   return (
     <>

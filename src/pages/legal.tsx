@@ -135,6 +135,19 @@ export function ContactPage() {
           <div style={{ color: "#d1d5db" }}>@{INSTAGRAM_HANDLE}</div>
         </a>
       </div>
+      <h2 style={h2}>How the free sample works</h2>
+      <ol style={{ ...list, listStyle: "decimal" }}>
+        <li>Message us on WhatsApp or Instagram with your agency name.</li>
+        <li>Send one client recording: a podcast, interview, client call or voice note, in English, Urdu or both.</li>
+        <li>Share a few past posts from that client so we can match their voice.</li>
+        <li>We send back a LinkedIn post, an Instagram script and a newsletter draft. No commitment.</li>
+      </ol>
+      <h2 style={h2}>Who we work with</h2>
+      <p>
+        Tonify is built for digital marketing agencies that manage content for several clients and
+        want to publish more without hiring more writers. We are onboarding a small group of founding
+        agencies in Pakistan first.
+      </p>
       <p style={{ color: "#6b7280", fontSize: 14, marginTop: 32 }}>Based in Lahore, Pakistan.</p>
     </LegalLayout>
   );
