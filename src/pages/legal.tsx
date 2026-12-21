@@ -4,6 +4,7 @@ import {
   INSTAGRAM_HANDLE,
   WHATSAPP_DISPLAY,
   WHATSAPP_URL,
+  track,
 } from "@/lib/contact";
 
 const LAST_UPDATED = "26 November 2026";
@@ -27,9 +28,9 @@ const list: React.CSSProperties = { paddingLeft: 20, listStyle: "disc", display:
 function ContactLine() {
   return (
     <p>
-      WhatsApp: <a href={WHATSAPP_URL} style={link}>{WHATSAPP_DISPLAY}</a>
+      WhatsApp: <a href={WHATSAPP_URL} {...track("whatsapp_click", "legal_page")} style={link}>{WHATSAPP_DISPLAY}</a>
       {" · "}
-      Instagram: <a href={INSTAGRAM_DM_URL} style={link}>@{INSTAGRAM_HANDLE}</a>
+      Instagram: <a href={INSTAGRAM_DM_URL} {...track("instagram_click", "legal_page")} style={link}>@{INSTAGRAM_HANDLE}</a>
     </p>
   );
 }
@@ -126,11 +127,11 @@ export function ContactPage() {
         Instagram script and newsletter in that client's voice.
       </p>
       <div style={{ display: "grid", gap: 16 }}>
-        <a href={WHATSAPP_URL} style={card}>
+        <a href={WHATSAPP_URL} {...track("whatsapp_click", "contact_page")} style={card}>
           <div style={{ color: "#fbbf24", fontWeight: 600, marginBottom: 4 }}>WhatsApp</div>
           <div style={{ color: "#d1d5db" }}>{WHATSAPP_DISPLAY}</div>
         </a>
-        <a href={INSTAGRAM_DM_URL} style={card}>
+        <a href={INSTAGRAM_DM_URL} {...track("instagram_click", "contact_page")} style={card}>
           <div style={{ color: "#fbbf24", fontWeight: 600, marginBottom: 4 }}>Instagram DM</div>
           <div style={{ color: "#d1d5db" }}>@{INSTAGRAM_HANDLE}</div>
         </a>
