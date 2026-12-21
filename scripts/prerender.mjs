@@ -7,7 +7,7 @@ import { pathToFileURL } from "node:url";
 
 const root = process.cwd();
 const dist = path.join(root, "dist");
-const { render, PAGE_META, ROUTES, SITE_URL } = await import(
+const { render, NOT_FOUND_META, PAGE_META, ROUTES, SITE_URL } = await import(
   pathToFileURL(path.join(root, "dist-ssr/entry-server.js")).href
 );
 
@@ -38,6 +38,19 @@ for (const route of ROUTES) {
   const file = route === "/" ? "index.html" : `${route.slice(1)}.html`;
   fs.writeFileSync(path.join(dist, file), html);
   console.log(`prerendered ${route} -> dist/${file}`);
+}
+
+{
+  const { title, description } = NOT_FOUND_META;
+  let html = template;
+  html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`);
+  html = html.replace(/(<meta\s+name="description"\s+content=")[^"]*(")/s, `$1${esc(description)}$2`);
+  html = html.replace('<meta name="robots" content="index, follow" />', '<meta name="robots" content="noindex" />');
+  html = html.replace(/\s*<link rel="canonical" href="[^"]*" \/>/, "");
+  html = html.replace('<div id="root"></div>', `<div id="root">${render("/404")}</div>`);
+  if (!html.includes('content="noindex"')) throw new Error("404 noindex not set");
+  fs.writeFileSync(path.join(dist, "404.html"), html);
+  console.log("prerendered 404 -> dist/404.html");
 }
 
 fs.rmSync(path.join(root, "dist-ssr"), { recursive: true, force: true });

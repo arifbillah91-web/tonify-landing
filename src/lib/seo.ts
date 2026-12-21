@@ -26,6 +26,11 @@ export const PAGE_META: Record<string, PageMeta> = {
   },
 };
 
+export const NOT_FOUND_META: PageMeta = {
+  title: "Page Not Found | Tonify",
+  description: "This page doesn't exist. Visit the Tonify homepage or message us on WhatsApp for a free AI content sample for your agency.",
+};
+
 export const ROUTES = Object.keys(PAGE_META);
 
 export function normalizePath(pathname: string): string {

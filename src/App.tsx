@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { INSTAGRAM_DM_URL, INSTAGRAM_HANDLE, PRIMARY_CTA_LABEL, PRIMARY_CTA_URL, track } from "@/lib/contact";
-import { ContactPage, PrivacyPage, TermsPage } from "@/pages/legal";
+import { ContactPage, NotFoundPage, PrivacyPage, TermsPage } from "@/pages/legal";
 
 const TonifyLogo = () => (
   <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -722,6 +722,26 @@ function FinalCTA() {
   );
 }
 
+function Founder() {
+  return (
+    <section id="founder" style={{ background: "#000", padding: "80px 24px", borderTop: "1px solid rgba(245,158,11,0.08)" }}>
+      <div className="scroll-reveal" style={{ maxWidth: 720, margin: "0 auto", textAlign: "center" }}>
+        <p style={{ color: "#f59e0b", fontSize: 11, textTransform: "uppercase", letterSpacing: "0.12em", marginBottom: 16 }}>
+          Who's behind Tonify
+        </p>
+        <h2 style={{ color: "#fff", fontSize: "clamp(24px,3.5vw,34px)", fontWeight: 300, marginBottom: 20 }}>
+          You work directly with the founder
+        </h2>
+        <p style={{ color: "#9ca3af", fontSize: 16, lineHeight: 1.7, marginBottom: 12 }}>
+          Tonify is built and run by Arif Billah in Lahore. Every founding agency works with me
+          directly: I set up your client voice profiles, create your free sample and handle support myself.
+        </p>
+        <p style={{ color: "#6b7280", fontSize: 15, lineHeight: 1.7 }}>— Arif Billah, Founder</p>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer style={{
@@ -740,7 +760,13 @@ function Footer() {
       }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           <TonifyLogo />
-          <span style={{ color: "#4b5563", fontSize: 14 }}>© 2026 Tonify. All rights reserved.</span>
+          <span style={{ color: "#4b5563", fontSize: 14 }}>
+            © 2026 Tonify · A{" "}
+            <a href="https://fusiontech.com.pk" target="_blank" rel="noopener" style={{ color: "#6b7280", textDecoration: "underline" }}>
+              FusionTech
+            </a>{" "}
+            product
+          </span>
         </div>
         <div style={{ display: "flex", gap: 24 }}>
           {[["Privacy", "/privacy"], ["Terms", "/terms"], ["Contact", "/contact"]].map(([link, href]) => (
@@ -775,6 +801,7 @@ function Home() {
       <OutputPreview />
       <ForAgencies />
       <Pricing />
+      <Founder />
       <FAQ />
       <FinalCTA />
       <Footer />
@@ -788,8 +815,8 @@ export default function App({ path }: { path: string }) {
     "/terms": TermsPage,
     "/contact": ContactPage,
   };
-  const Page = pages[path];
-  if (!Page) return <Home />;
+  if (path === "/") return <Home />;
+  const Page = pages[path] ?? NotFoundPage;
   return (
     <>
       <Navbar />
