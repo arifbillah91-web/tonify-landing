@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { INSTAGRAM_DM_URL, INSTAGRAM_HANDLE, PRIMARY_CTA_LABEL, PRIMARY_CTA_URL } from "@/lib/contact";
+import { INSTAGRAM_DM_URL, INSTAGRAM_HANDLE, PRIMARY_CTA_LABEL, PRIMARY_CTA_URL, track } from "@/lib/contact";
 import { ContactPage, PrivacyPage, TermsPage } from "@/pages/legal";
 
 const TonifyLogo = () => (
@@ -131,7 +131,7 @@ function Navbar() {
       </a>
       <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
         <a
-          href={INSTAGRAM_DM_URL}
+          href={INSTAGRAM_DM_URL} {...track("instagram_click", "navbar")}
           className="hidden md:block"
           style={{ color: "#9ca3af", fontSize: 14, textDecoration: "none", transition: "color 0.15s" }}
           onMouseEnter={e => (e.currentTarget.style.color = "#f3f4f6")}
@@ -140,7 +140,7 @@ function Navbar() {
           Instagram
         </a>
         <a
-          href={PRIMARY_CTA_URL}
+          href={PRIMARY_CTA_URL} {...track("whatsapp_click", "navbar")}
           style={{
             background: "#f59e0b",
             color: "#000",
@@ -221,7 +221,7 @@ function Hero() {
 
         <div className="hero-content-delay-3" style={{ display: "flex", flexWrap: "wrap", gap: 12, justifyContent: "center", marginBottom: 16 }}>
           <a
-            href={PRIMARY_CTA_URL}
+            href={PRIMARY_CTA_URL} {...track("whatsapp_click", "hero")}
             className="btn-primary"
             style={{
               background: "#f59e0b",
@@ -565,7 +565,7 @@ function Pricing() {
 
         <div className="scroll-reveal">
           <a
-            href={PRIMARY_CTA_URL}
+            href={PRIMARY_CTA_URL} {...track("whatsapp_click", "pricing")}
             className="btn-primary"
             style={{
               display: "inline-block",
@@ -581,7 +581,7 @@ function Pricing() {
             Message us on WhatsApp →
           </a>
           <p style={{ color: "#6b7280", fontSize: 14, marginTop: 16 }}>
-            Prefer Instagram? DM <a href={INSTAGRAM_DM_URL} style={{ color: "#f59e0b", textDecoration: "none" }}>@{INSTAGRAM_HANDLE}</a>
+            Prefer Instagram? DM <a href={INSTAGRAM_DM_URL} {...track("instagram_click", "pricing")} style={{ color: "#f59e0b", textDecoration: "none" }}>@{INSTAGRAM_HANDLE}</a>
           </p>
         </div>
       </div>
@@ -651,7 +651,7 @@ function FAQ() {
               key={q}
               style={{ background: "#000", border: "1px solid rgba(245,158,11,0.12)", borderRadius: 12, padding: "18px 22px" }}
             >
-              <summary style={{ color: "#f3f4f6", fontSize: 16, fontWeight: 500, cursor: "pointer", listStyle: "none" }}>
+              <summary data-umami-event="faq_click" data-umami-event-question={q} style={{ color: "#f3f4f6", fontSize: 16, fontWeight: 500, cursor: "pointer", listStyle: "none" }}>
                 {q}
               </summary>
               <p style={{ color: "#9ca3af", fontSize: 15, lineHeight: 1.7, marginTop: 12 }}>{a}</p>
@@ -698,7 +698,7 @@ function FinalCTA() {
         </p>
         <div className="scroll-reveal">
           <a
-            href={PRIMARY_CTA_URL}
+            href={PRIMARY_CTA_URL} {...track("whatsapp_click", "final_cta")}
             className="btn-primary"
             style={{
               display: "inline-block",
@@ -752,7 +752,7 @@ function Footer() {
             </a>
           ))}
         </div>
-        <a href={INSTAGRAM_DM_URL} style={{ color: "rgba(245,158,11,0.6)", fontSize: 14, textDecoration: "none", transition: "color 0.15s" }}
+        <a href={INSTAGRAM_DM_URL} {...track("instagram_click", "footer")} style={{ color: "rgba(245,158,11,0.6)", fontSize: 14, textDecoration: "none", transition: "color 0.15s" }}
           onMouseEnter={e => (e.currentTarget.style.color = "#f59e0b")}
           onMouseLeave={e => (e.currentTarget.style.color = "rgba(245,158,11,0.6)")}
         >
