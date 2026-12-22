@@ -9,12 +9,16 @@ import {
 
 const LAST_UPDATED = "26 November 2026";
 
-function LegalLayout({ title, children }: { title: string; children: ReactNode }) {
+function LegalLayout({ title, children, showUpdated = true }: { title: string; children: ReactNode; showUpdated?: boolean }) {
   return (
     <main style={{ background: "#000", minHeight: "100vh", padding: "120px 24px 80px" }}>
       <article style={{ maxWidth: 720, margin: "0 auto", color: "#d1d5db", fontSize: 15, lineHeight: 1.75 }}>
         <h1 style={{ color: "#fff", fontSize: "clamp(28px,4vw,40px)", fontWeight: 300, marginBottom: 8 }}>{title}</h1>
-        <p style={{ color: "#6b7280", fontSize: 13, marginBottom: 40 }}>Last updated: {LAST_UPDATED}</p>
+        {showUpdated ? (
+          <p style={{ color: "#6b7280", fontSize: 13, marginBottom: 40 }}>Last updated: {LAST_UPDATED}</p>
+        ) : (
+          <div style={{ marginBottom: 32 }} />
+        )}
         {children}
       </article>
     </main>
@@ -121,7 +125,7 @@ export function ContactPage() {
     textDecoration: "none",
   };
   return (
-    <LegalLayout title="Contact">
+    <LegalLayout title="Contact" showUpdated={false}>
       <p style={{ marginBottom: 32 }}>
         Want a free sample? Send us one client recording and we'll send back a LinkedIn post,
         Instagram script and newsletter in that client's voice.
@@ -150,6 +154,19 @@ export function ContactPage() {
         agencies in Pakistan first.
       </p>
       <p style={{ color: "#6b7280", fontSize: 14, marginTop: 32 }}>Based in Lahore, Pakistan.</p>
+    </LegalLayout>
+  );
+}
+
+export function NotFoundPage() {
+  return (
+    <LegalLayout title="Page not found" showUpdated={false}>
+      <p>The page you are looking for doesn't exist or has moved.</p>
+      <p style={{ marginTop: 24 }}>
+        <a href="/" style={link}>Go to the Tonify homepage</a>
+        {" · "}
+        <a href={WHATSAPP_URL} {...track("whatsapp_click", "not_found")} style={link}>Get a free sample on WhatsApp</a>
+      </p>
     </LegalLayout>
   );
 }

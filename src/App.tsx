@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { INSTAGRAM_DM_URL, INSTAGRAM_HANDLE, PRIMARY_CTA_LABEL, PRIMARY_CTA_URL, track } from "@/lib/contact";
-import { ContactPage, PrivacyPage, TermsPage } from "@/pages/legal";
+import { ContactPage, NotFoundPage, PrivacyPage, TermsPage } from "@/pages/legal";
 
 const TonifyLogo = () => (
   <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -722,6 +722,46 @@ function FinalCTA() {
   );
 }
 
+function Founder() {
+  const points = [
+    "Agency clients say their best ideas out loud: on calls, in interviews, on podcasts. Most of it never becomes content.",
+    "Turning one recording into posts that sound like that client takes a writer a lot of time, and every client sounds different.",
+    "Popular AI content tools are priced in dollars and built with English-speaking markets in mind. Clients in Pakistan speak a natural mix of Urdu and English, and agencies here bill in rupees.",
+  ];
+
+  return (
+    <section id="story" style={{ background: "#000", padding: "88px 24px", borderTop: "1px solid rgba(245,158,11,0.08)" }}>
+      <div className="scroll-reveal" style={{ maxWidth: 760, margin: "0 auto" }}>
+        <p style={{ color: "#f59e0b", fontSize: 11, textTransform: "uppercase", letterSpacing: "0.12em", textAlign: "center", marginBottom: 16 }}>
+          Why Tonify exists
+        </p>
+        <h2 style={{ color: "#fff", fontSize: "clamp(24px,3.5vw,34px)", fontWeight: 300, textAlign: "center", marginBottom: 32 }}>
+          Built in Lahore for agencies that run on client voices
+        </h2>
+        <div style={{ display: "flex", flexDirection: "column", gap: 16, marginBottom: 32 }}>
+          {points.map((p, i) => (
+            <div key={i} style={{ display: "flex", gap: 14, alignItems: "flex-start" }}>
+              <span style={{ color: "#f59e0b", fontWeight: 600, fontSize: 14, minWidth: 20 }}>0{i + 1}</span>
+              <p style={{ color: "#9ca3af", fontSize: 16, lineHeight: 1.7, margin: 0 }}>{p}</p>
+            </div>
+          ))}
+        </div>
+        <p style={{ color: "#d1d5db", fontSize: 16, lineHeight: 1.7, marginBottom: 20 }}>
+          So we built Tonify: upload a client recording in English, Urdu or both, and get a LinkedIn post,
+          an Instagram script and a newsletter written in that client's voice. Your team edits instead of
+          starting from a blank page.
+        </p>
+        <div style={{ background: "#0a0a0a", border: "1px solid rgba(245,158,11,0.15)", borderRadius: 12, padding: "18px 22px" }}>
+          <p style={{ color: "#f3f4f6", fontSize: 15, fontWeight: 500, marginBottom: 4 }}>Founder-led, from day one</p>
+          <p style={{ color: "#9ca3af", fontSize: 15, lineHeight: 1.6, margin: 0 }}>
+            Every founding agency works directly with the founder: voice-profile setup, your free sample and support.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Footer() {
   return (
     <footer style={{
@@ -740,7 +780,13 @@ function Footer() {
       }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           <TonifyLogo />
-          <span style={{ color: "#4b5563", fontSize: 14 }}>© 2026 Tonify. All rights reserved.</span>
+          <span style={{ color: "#4b5563", fontSize: 14 }}>
+            © 2026 Tonify · A{" "}
+            <a href="https://fusiontech.com.pk" target="_blank" rel="noopener" style={{ color: "#6b7280", textDecoration: "underline" }}>
+              FusionTech
+            </a>{" "}
+            product
+          </span>
         </div>
         <div style={{ display: "flex", gap: 24 }}>
           {[["Privacy", "/privacy"], ["Terms", "/terms"], ["Contact", "/contact"]].map(([link, href]) => (
@@ -775,6 +821,7 @@ function Home() {
       <OutputPreview />
       <ForAgencies />
       <Pricing />
+      <Founder />
       <FAQ />
       <FinalCTA />
       <Footer />
@@ -788,8 +835,8 @@ export default function App({ path }: { path: string }) {
     "/terms": TermsPage,
     "/contact": ContactPage,
   };
-  const Page = pages[path];
-  if (!Page) return <Home />;
+  if (path === "/") return <Home />;
+  const Page = pages[path] ?? NotFoundPage;
   return (
     <>
       <Navbar />
