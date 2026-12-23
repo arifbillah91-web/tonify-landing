@@ -335,7 +335,7 @@ function Founder() {
   const points = [
     "Agency clients say their best ideas out loud: on calls, in interviews, on podcasts. Most of it never becomes content.",
     "Turning one recording into posts that sound like that client takes a writer a lot of time, and every client sounds different.",
-    "Popular AI content tools are priced in dollars and built with English-speaking markets in mind. Clients in Pakistan speak a natural mix of Urdu and English, and agencies here bill in rupees.",
+    "Generic AI tools write in one generic voice. Clients notice, and your team ends up rewriting everything anyway.",
   ];
 
   return (
@@ -345,7 +345,7 @@ function Founder() {
           Why Tonify exists
         </p>
         <h2 style={{ color: "#fff", fontSize: "clamp(24px,3.5vw,34px)", fontWeight: 300, textAlign: "center", marginBottom: 32 }}>
-          Built in Lahore for agencies that run on client voices
+          Built for agencies that run on client voices
         </h2>
         <div style={{ display: "flex", flexDirection: "column", gap: 16, marginBottom: 32 }}>
           {points.map((p, i) => (
@@ -356,9 +356,8 @@ function Founder() {
           ))}
         </div>
         <p style={{ color: "#d1d5db", fontSize: 16, lineHeight: 1.7, marginBottom: 20 }}>
-          So we built Tonify: upload a client recording in English, Urdu or both, and get a LinkedIn post,
-          an Instagram script and a newsletter written in that client's voice. Your team edits instead of
-          starting from a blank page.
+          So we built Tonify: upload a client recording and get a LinkedIn post, an Instagram script and a
+          newsletter written in that client's voice. Your team edits instead of starting from a blank page.
         </p>
         <div style={{ background: "#0a0a0a", border: "1px solid rgba(245,158,11,0.15)", borderRadius: 12, padding: "18px 22px" }}>
           <p style={{ color: "#f3f4f6", fontSize: 15, fontWeight: 500, marginBottom: 4 }}>Founder-led, from day one</p>
@@ -366,6 +365,9 @@ function Founder() {
             Every founding agency works directly with the founder: voice-profile setup, your free sample and support.
           </p>
         </div>
+        <p style={{ color: "#6b7280", fontSize: 13, textAlign: "center", marginTop: 16, marginBottom: 0 }}>
+          Built in Lahore · supporting agencies in Pakistan first
+        </p>
       </div>
     </section>
   );
