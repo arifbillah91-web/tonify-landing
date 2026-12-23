@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { INSTAGRAM_DM_URL, INSTAGRAM_HANDLE, PRIMARY_CTA_LABEL, PRIMARY_CTA_URL, track } from "@/lib/contact";
 import { ContactPage, NotFoundPage, PrivacyPage, TermsPage } from "@/pages/legal";
-import { BeforeAfter, Hero, HowItWorks, Pricing, UrduBlock } from "@/sections";
+import { BeforeAfter, Hero, HowItWorks, Pricing, SpeakNaturally } from "@/sections";
 
 const TonifyLogo = () => (
   <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -427,7 +427,7 @@ function Home() {
       <Hero />
       <HowItWorks />
       <BeforeAfter />
-      <UrduBlock />
+      <SpeakNaturally />
       <ForAgencies />
       <Pricing />
       <Founder />

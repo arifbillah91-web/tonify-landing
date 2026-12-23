@@ -52,15 +52,15 @@ const Check = () => (
 /* Illustrative content, used across the demo and the before/after section.
    Replace with the real sample once it exists. */
 const TRANSCRIPT =
-  "Pakistan mein most businesses LinkedIn pe hain, lekin wahan kuch hota nahi. Sab kuch company page se post karte hain… lekin log logon ko follow karte hain, logos ko nahi.";
+  "So, umm, basically most businesses are on LinkedIn, right? But nothing really happens there. Everything goes out from the company page… and, you know, people follow people, not logos.";
 
 const OUTPUTS = {
   linkedin: {
     label: "LinkedIn post",
     icon: <LinkedInGlyph />,
-    short: "Most businesses in Pakistan are on LinkedIn. Very few actually use it.",
+    short: "Most businesses are on LinkedIn. Very few actually use it.",
     full: [
-      "Most businesses in Pakistan are on LinkedIn. Very few actually use it.",
+      "Most businesses are on LinkedIn. Very few actually use it.",
       "The pattern is always the same: everything goes out from the company page. Logo, banner, “We are pleased to announce…”",
       "But people follow people, not logos.",
       "When a founder or team member speaks in their own voice, engagement follows.",
@@ -101,7 +101,7 @@ const OUTPUT_KEYS: OutputKey[] = ["linkedin", "instagram", "newsletter"];
 const FINAL_PHASE = 4;
 const PHASE_LABELS = [
   "Uploading client call…",
-  "Transcribing Urdu + English…",
+  "Transcribing…",
   "Writing in the client's voice…",
   "Writing in the client's voice…",
   "3 drafts ready",
@@ -198,10 +198,10 @@ function HeroDemo() {
         }}
       >
         <div style={{ fontSize: 10, letterSpacing: "0.1em", textTransform: "uppercase", color: "#6b7280", marginBottom: 6 }}>
-          Transcript · Urdu + English
+          Transcript
         </div>
         <p style={{ color: "#d1d5db", fontSize: 13, lineHeight: 1.55, margin: 0, fontStyle: "italic" }}>
-          “Sab kuch company page se post karte hain… lekin <span className="hl">log logon ko follow karte hain</span>, logos ko nahi.”
+          “…everything goes out from the company page, and, you know, <span className="hl">people follow people, not logos</span>.”
         </p>
       </div>
 
@@ -300,8 +300,8 @@ export function Hero() {
               lineHeight: 1.6,
             }}
           >
-            Drop in a client call, podcast or voice note, in English, Urdu or both. Get ready-to-edit drafts in that
-            client's voice, and take on more clients without hiring more writers.
+            Drop in a client call, podcast or voice note. Get ready-to-edit drafts in that client's voice, and take on
+            more clients without hiring more writers.
           </p>
 
           <div className="hero-content-delay-3 hero-ctas" style={{ display: "flex", flexWrap: "wrap", gap: 12, justifyContent: "center", marginBottom: 22 }}>
@@ -340,7 +340,7 @@ export function Hero() {
           </div>
 
           <div className="hero-content-delay-3 hero-chips" style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "center" }}>
-            <span className="chip"><i /> Urdu + English input</span>
+            <span className="chip"><i /> English & Urdu-English recordings</span>
             <span className="chip"><i /> 3 drafts per recording</span>
             <span className="chip"><i /> Free sample, no commitment</span>
           </div>
@@ -446,7 +446,7 @@ export function BeforeAfter() {
               <span style={{ fontSize: 12, color: "#9ca3af", letterSpacing: "0.08em", textTransform: "uppercase" }}>Client voice note · 4:12</span>
             </div>
             <p style={{ color: "#d1d5db", fontSize: 16, lineHeight: 1.75, fontStyle: "italic", margin: 0 }}>“{TRANSCRIPT}”</p>
-            <p style={{ color: "#4b5563", fontSize: 13, marginTop: 16, marginBottom: 0 }}>Mixed Urdu + English, exactly as spoken</p>
+            <p style={{ color: "#4b5563", fontSize: 13, marginTop: 16, marginBottom: 0 }}>Exactly as spoken: fillers, pauses and all</p>
           </div>
 
           {/* Arrow */}
@@ -511,14 +511,26 @@ export function BeforeAfter() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Urdu in, English out                                                */
+/* Speak naturally, publish polished                                   */
 /* ------------------------------------------------------------------ */
 
-export function UrduBlock() {
+export function SpeakNaturally() {
   const rows = [
-    { ur: "log logon ko follow karte hain, logos ko nahi", en: "People follow people, not logos." },
-    { ur: "itni formal English likhte hain ke koi parhta hi nahi", en: "Write the way you talk to your clients." },
-    { ur: "content ki kami nahi hai, bas likha nahi jaata", en: "You don't have a content problem. You have a writing-time problem." },
+    {
+      tag: "Rambling",
+      said: "so umm, basically, the thing is, people don't really follow, like, company pages… they follow people, you know?",
+      out: "People follow people, not logos.",
+    },
+    {
+      tag: "Long answer",
+      said: "we've had clients who post every day for a month and then just… disappear for three months, and then they wonder why nothing works",
+      out: "Consistency beats intensity. Two good posts a week, every week.",
+    },
+    {
+      tag: "Urdu-English",
+      said: "content ki kami nahi hai, bas likha nahi jaata",
+      out: "You don't have a content problem. You have a writing-time problem.",
+    },
   ];
   return (
     <section
@@ -528,12 +540,12 @@ export function UrduBlock() {
       }}
     >
       <div style={{ maxWidth: 980, margin: "0 auto" }}>
-        <Eyebrow>Built for how Pakistan actually talks</Eyebrow>
+        <Eyebrow>Built for how clients actually talk</Eyebrow>
         <h2 className="scroll-reveal" style={{ color: "#fff", fontSize: "clamp(28px,4vw,42px)", fontWeight: 300, textAlign: "center", marginBottom: 14 }}>
-          Urdu in. <span style={{ color: AMBER }}>Polished English out.</span>
+          Speak naturally. <span style={{ color: AMBER }}>Publish polished.</span>
         </h2>
-        <p className="scroll-reveal" style={{ color: "#9ca3af", fontSize: 16, textAlign: "center", maxWidth: 560, margin: "0 auto 44px", lineHeight: 1.6 }}>
-          Your clients mix Urdu and English in every sentence. Tonify keeps their meaning and turns it into clean, on-brand English.
+        <p className="scroll-reveal" style={{ color: "#9ca3af", fontSize: 16, textAlign: "center", maxWidth: 580, margin: "0 auto 44px", lineHeight: 1.6 }}>
+          Clients ramble, repeat themselves and switch languages mid-sentence. Tonify keeps what they meant and turns it into clean, on-brand English.
         </p>
         <div style={{ display: "grid", gap: 14 }}>
           {rows.map((r, i) => (
@@ -542,13 +554,16 @@ export function UrduBlock() {
               className={`urdu-row scroll-reveal scroll-reveal-delay-${i + 1}`}
               style={{ background: "rgba(10,10,10,0.85)", border: "1px solid rgba(245,158,11,0.14)", borderRadius: 14, padding: "16px 20px" }}
             >
-              <p style={{ color: "#d1d5db", fontSize: 15, fontStyle: "italic", margin: 0 }}>
-                “<span className="hl">{r.ur}</span>”
-              </p>
+              <div>
+                <span style={{ display: "inline-block", fontSize: 10, letterSpacing: "0.1em", textTransform: "uppercase", color: "#6b7280", marginBottom: 6 }}>
+                  {r.tag}
+                </span>
+                <p style={{ color: "#9ca3af", fontSize: 15, fontStyle: "italic", margin: 0, lineHeight: 1.55 }}>“{r.said}”</p>
+              </div>
               <div className="urdu-arrow" aria-hidden="true" style={{ color: AMBER, fontSize: 20, textAlign: "center", transform: "rotate(90deg)" }}>
                 →
               </div>
-              <p style={{ color: "#f3f4f6", fontSize: 16, fontWeight: 500, margin: 0 }}>{r.en}</p>
+              <p style={{ color: "#f3f4f6", fontSize: 16, fontWeight: 500, margin: 0 }}>{r.out}</p>
             </div>
           ))}
         </div>
