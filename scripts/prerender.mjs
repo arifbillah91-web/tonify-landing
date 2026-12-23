@@ -36,6 +36,7 @@ for (const route of ROUTES) {
   if (!html.includes(`<title>${esc(title)}</title>`)) throw new Error(`title not set for ${route}`);
 
   const file = route === "/" ? "index.html" : `${route.slice(1)}.html`;
+  fs.mkdirSync(path.dirname(path.join(dist, file)), { recursive: true });
   fs.writeFileSync(path.join(dist, file), html);
   console.log(`prerendered ${route} -> dist/${file}`);
 }
@@ -51,6 +52,20 @@ for (const route of ROUTES) {
   if (!html.includes('content="noindex"')) throw new Error("404 noindex not set");
   fs.writeFileSync(path.join(dist, "404.html"), html);
   console.log("prerendered 404 -> dist/404.html");
+}
+
+// Sitemap: generated from the same route list, so new blog posts are included automatically.
+{
+  const today = new Date().toISOString().slice(0, 10);
+  const urls = ROUTES.map((r) => {
+    const loc = r === "/" ? `${SITE_URL}/` : `${SITE_URL}${r}`;
+    return `  <url><loc>${loc}</loc><lastmod>${today}</lastmod></url>`;
+  }).join("\n");
+  fs.writeFileSync(
+    path.join(dist, "sitemap.xml"),
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
+  );
+  console.log(`sitemap.xml: ${ROUTES.length} URLs`);
 }
 
 fs.rmSync(path.join(root, "dist-ssr"), { recursive: true, force: true });
