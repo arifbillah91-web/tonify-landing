@@ -2,6 +2,7 @@ import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App";
 import { normalizePath } from "./lib/seo";
 import "./index.css";
+import "./redesign.css";
 
 // Visit any page with ?notrack=1 once to stop counting your own visits on that device
 // (?notrack=0 turns counting back on).
