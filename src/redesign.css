@@ -37,15 +37,15 @@
   .ba-arrow { display: flex !important; }
 }
 
-.urdu-row {
+.talk-row {
   display: grid;
   grid-template-columns: 1fr;
   gap: 10px;
   align-items: center;
 }
 @media (min-width: 760px) {
-  .urdu-row { grid-template-columns: 1fr 40px 1fr; gap: 16px; }
-  .urdu-arrow { transform: none !important; }
+  .talk-row { grid-template-columns: 1fr 40px 1fr; gap: 16px; }
+  .talk-arrow { transform: none !important; }
 }
 
 .pricing-strip {

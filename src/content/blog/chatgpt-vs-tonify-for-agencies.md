@@ -53,11 +53,11 @@ Ten client projects, each set up by a different person, each with slightly diffe
 
 Tonify is built for one job: turning client recordings into content that sounds like that client, for agencies that manage many clients.
 
-- **A structured voice profile for each client.** Tone, words they use and never use, sentence habits, opinions and examples, set up once and used for every draft, whoever is writing. (If you want to build one yourself, here's our [client voice profile template](/blog/client-voice-profile-template).)
+- **A structured voice profile for each client.** Tone, style rules, writing examples and up to 30 exact brand spellings, set up once and used for every draft. (If you want to build one yourself, here's our [client voice profile template](/blog/client-voice-profile-template).)
 - **One recording in, three drafts out.** Upload a call, podcast or voice note and get a LinkedIn post, an Instagram script and a newsletter, all written against that client's profile.
-- **Made for recordings.** It works from how clients actually talk, including mixed Urdu-English recordings, rather than starting from a blank prompt.
-- **The same process for the whole team.** New writers start from the same profile and the same drafts, so quality doesn't depend on who's on the account this month.
-- **Local onboarding and support**, with billing in PKR or USD for agencies in Pakistan.
+- **Made for recordings.** It works from how clients actually talk, fillers and all, rather than starting from a blank prompt.
+- **The same starting point every time.** Every draft is written against the same saved profile, so the voice doesn't depend on who set up the prompt that day.
+- **Founder-led onboarding and support** while Tonify is in early access.
 
 What Tonify is *not*: a general assistant. It won't write your proposals, analyse a spreadsheet or answer random questions. It's also in early access, so it does fewer things than a mature platform. It's narrow on purpose.
 
@@ -69,7 +69,7 @@ What Tonify is *not*: a general assistant. It won't write your proposals, analys
 | Client voice | Project instructions you write and maintain | Structured voice profile per client, used on every draft |
 | Input | Text, files, audio (paid plans) | Client calls, podcasts, voice notes |
 | Output | Whatever you ask for, one prompt at a time | LinkedIn post, Instagram script and newsletter together |
-| Team consistency | Depends on each person's setup and prompting | Same profiles and process for everyone |
+| Team consistency | Depends on each person's setup and prompting | One saved profile per client, used on every draft |
 | Range | Very wide | Narrow, focused on one workflow |
 | Support | OpenAI help centre | Founder-led onboarding and support |
 

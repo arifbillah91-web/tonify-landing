@@ -8,12 +8,12 @@ export const PAGE_META: Record<string, PageMeta> = {
   "/": {
     title: "AI Content Repurposing Tool for Marketing Agencies | Tonify",
     description:
-      "Turn client podcasts, calls and interviews into LinkedIn posts, Instagram scripts and newsletters in each client's brand voice. Built for marketing agencies. Urdu and English.",
+      "Turn client podcasts, calls and interviews into LinkedIn posts, Instagram scripts and newsletters in each client's brand voice. Built for marketing agencies.",
   },
   "/contact": {
     title: "Contact Tonify | Get a Free AI Content Sample for Your Agency",
     description:
-      "Message Tonify on WhatsApp or Instagram. Send one client recording and get a free LinkedIn post, Instagram script and newsletter written in your client's voice.",
+      "Message Tonify on WhatsApp or email, or book a demo. Send one client recording and get a free LinkedIn post, Instagram script and newsletter written in your client's voice.",
   },
   "/privacy": {
     title: "Privacy Policy | Tonify AI Content Repurposing for Agencies",

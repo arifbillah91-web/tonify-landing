@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { INSTAGRAM_DM_URL, INSTAGRAM_HANDLE, PRIMARY_CTA_LABEL, PRIMARY_CTA_URL, track } from "@/lib/contact";
+import { DEMO_URL, EMAIL_URL, INSTAGRAM_DM_URL, INSTAGRAM_HANDLE, PRIMARY_CTA_LABEL, PRIMARY_CTA_URL, track } from "@/lib/contact";
 
 /* ------------------------------------------------------------------ */
 /* Shared bits                                                         */
@@ -93,6 +93,20 @@ const OUTPUTS = {
 
 type OutputKey = keyof typeof OUTPUTS;
 const OUTPUT_KEYS: OutputKey[] = ["linkedin", "instagram", "newsletter"];
+
+/** Email and demo options, shown next to the WhatsApp button. */
+export const EmailOrDemo = ({ location }: { location: string }) => (
+  <>
+    Prefer email?{" "}
+    <a href={EMAIL_URL} {...track("email_click", location)} style={{ color: AMBER, textDecoration: "none" }}>
+      Email us
+    </a>{" "}
+    or{" "}
+    <a href={DEMO_URL} {...track("demo_click", location)} style={{ color: AMBER, textDecoration: "none" }}>
+      book a demo
+    </a>
+  </>
+);
 
 /* ------------------------------------------------------------------ */
 /* Hero demo animation                                                 */
@@ -339,8 +353,12 @@ export function Hero() {
             </a>
           </div>
 
+          <p className="hero-content-delay-3" style={{ color: "#6b7280", fontSize: 14, marginBottom: 22 }}>
+            <EmailOrDemo location="hero" />
+          </p>
+
           <div className="hero-content-delay-3 hero-chips" style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "center" }}>
-            <span className="chip"><i /> English & Urdu-English recordings</span>
+            <span className="chip"><i /> English recordings</span>
             <span className="chip"><i /> 3 drafts per recording</span>
             <span className="chip"><i /> Free sample, no commitment</span>
           </div>
@@ -360,9 +378,9 @@ export function Hero() {
 
 export function HowItWorks() {
   const steps = [
-    { title: "Upload a recording", body: "Client calls, podcasts, interviews or voice notes. MP3, WAV or M4A." },
-    { title: "Pick the client's voice", body: "Each client has a profile with their tone, style rules and past posts." },
-    { title: "Edit and publish", body: "Get a LinkedIn post, Instagram script and newsletter. Polish, don't rewrite." },
+    { title: "Upload a recording", body: "MP3, WAV, M4A, or MP4 — up to 50 MB or 60 minutes (use MP3 or M4A for long recordings)." },
+    { title: "Pick the client's voice", body: "Each client has a profile with their tone, style rules, past posts and exact brand spellings." },
+    { title: "Copy, polish, and publish", body: "Get a LinkedIn post, Instagram script and newsletter. Polish, don't rewrite." },
   ];
   return (
     <section id="how-it-works" style={{ background: "#000", padding: "96px 24px" }}>
@@ -411,6 +429,13 @@ export function HowItWorks() {
             </div>
           ))}
         </div>
+        <div className="scroll-reveal" style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "center", marginTop: 48 }}>
+          {["Audio deleted after processing", "Private storage", "Failed jobs automatically refunded"].map((t) => (
+            <span key={t} className="chip">
+              <Check /> {t}
+            </span>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -435,7 +460,7 @@ export function BeforeAfter() {
           What your client said. What you publish.
         </h2>
         <p className="scroll-reveal" style={{ color: "#6b7280", fontSize: 14, textAlign: "center", marginBottom: 44 }}>
-          Illustrative example · real client sample coming soon
+          Illustrative example
         </p>
 
         <div className="ba-grid scroll-reveal">
@@ -527,9 +552,9 @@ export function SpeakNaturally() {
       out: "Consistency beats intensity. Two good posts a week, every week.",
     },
     {
-      tag: "Urdu-English",
-      said: "content ki kami nahi hai, bas likha nahi jaata",
-      out: "You don't have a content problem. You have a writing-time problem.",
+      tag: "Brand spelling",
+      said: "so, umm, the CommFeet range is, like, the one people keep coming back for",
+      out: "The Comfeet range is the one people keep coming back for.",
     },
   ];
   return (
@@ -545,13 +570,13 @@ export function SpeakNaturally() {
           Speak naturally. <span style={{ color: AMBER }}>Publish polished.</span>
         </h2>
         <p className="scroll-reveal" style={{ color: "#9ca3af", fontSize: 16, textAlign: "center", maxWidth: 580, margin: "0 auto 44px", lineHeight: 1.6 }}>
-          Clients ramble, repeat themselves and switch languages mid-sentence. Tonify keeps what they meant and turns it into clean, on-brand English.
+          Clients ramble, repeat themselves and use names that transcription gets wrong. Tonify keeps what they meant, and each client profile holds up to 30 exact brand spellings.
         </p>
         <div style={{ display: "grid", gap: 14 }}>
           {rows.map((r, i) => (
             <div
               key={i}
-              className={`urdu-row scroll-reveal scroll-reveal-delay-${i + 1}`}
+              className={`talk-row scroll-reveal scroll-reveal-delay-${i + 1}`}
               style={{ background: "rgba(10,10,10,0.85)", border: "1px solid rgba(245,158,11,0.14)", borderRadius: 14, padding: "16px 20px" }}
             >
               <div>
@@ -560,7 +585,7 @@ export function SpeakNaturally() {
                 </span>
                 <p style={{ color: "#9ca3af", fontSize: 15, fontStyle: "italic", margin: 0, lineHeight: 1.55 }}>“{r.said}”</p>
               </div>
-              <div className="urdu-arrow" aria-hidden="true" style={{ color: AMBER, fontSize: 20, textAlign: "center", transform: "rotate(90deg)" }}>
+              <div className="talk-arrow" aria-hidden="true" style={{ color: AMBER, fontSize: 20, textAlign: "center", transform: "rotate(90deg)" }}>
                 →
               </div>
               <p style={{ color: "#f3f4f6", fontSize: 16, fontWeight: 500, margin: 0 }}>{r.out}</p>
@@ -580,10 +605,10 @@ export function SpeakNaturally() {
 export function Pricing() {
   const features = [
     "Voice profile for each client",
-    "Urdu, English and mixed recordings",
-    "Local onboarding and support",
-    "Pay in PKR or USD",
-    "ClickUp & Slack delivery (coming soon)",
+    "Up to 30 brand spellings per client",
+    "Founder-led onboarding and support",
+    "Signed webhooks for Zapier, Make or custom tools",
+    "Slack delivery (coming soon)",
   ];
   return (
     <section id="pricing" style={{ background: "#000", padding: "80px 24px" }}>
@@ -601,9 +626,9 @@ export function Pricing() {
         <div className="pricing-strip">
           <div style={{ maxWidth: 560 }}>
             <Eyebrow center={false}>Pricing</Eyebrow>
-            <h2 style={{ color: "#fff", fontSize: "clamp(26px,3.4vw,36px)", fontWeight: 300, marginBottom: 12 }}>Early access pricing — DM us</h2>
+            <h2 style={{ color: "#fff", fontSize: "clamp(26px,3.4vw,36px)", fontWeight: 300, marginBottom: 12 }}>Founding-agency pricing in USD</h2>
             <p style={{ color: "#9ca3af", fontSize: 15, lineHeight: 1.6, marginBottom: 18 }}>
-              We're onboarding a small group of founding agencies and setting pricing with each one. Start with a free sample.
+              Invoiced directly — start with a free sample. We're onboarding a small group of founding agencies and agreeing pricing with each one.
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
               {features.map((f) => (
@@ -627,6 +652,9 @@ export function Pricing() {
               <a href={INSTAGRAM_DM_URL} {...track("instagram_click", "pricing")} style={{ color: AMBER, textDecoration: "none" }}>
                 @{INSTAGRAM_HANDLE}
               </a>
+            </span>
+            <span style={{ color: "#6b7280", fontSize: 14 }}>
+              <EmailOrDemo location="pricing" />
             </span>
           </div>
         </div>
