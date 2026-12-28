@@ -1,4 +1,5 @@
 // Per-page SEO metadata. Used at build time (prerender) and in the browser.
+import { POSTS } from "./blog";
 export const SITE_URL = "https://www.tonifyai.com";
 
 export type PageMeta = { title: string; description: string };
@@ -30,6 +31,15 @@ export const NOT_FOUND_META: PageMeta = {
   title: "Page Not Found | Tonify",
   description: "This page doesn't exist. Visit the Tonify homepage or message us on WhatsApp for a free AI content sample for your agency.",
 };
+
+PAGE_META["/blog"] = {
+  title: "Blog | Tonify — Content Playbooks for Marketing Agencies",
+  description:
+    "Practical guides for agencies that create content for clients: voice profiles, turning client calls into posts, and keeping every client sounding like themselves.",
+};
+for (const post of POSTS) {
+  PAGE_META[`/blog/${post.slug}`] = { title: `${post.title} | Tonify`, description: post.description };
+}
 
 export const ROUTES = Object.keys(PAGE_META);
 

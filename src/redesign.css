@@ -198,3 +198,32 @@
   section:not(.hero-sec) { padding-top: 64px !important; padding-bottom: 64px !important; }
   .hero-sec { padding-top: 96px !important; padding-bottom: 48px !important; }
 }
+
+/* ---------- Blog ---------- */
+.blog-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+@media (min-width: 820px) { .blog-grid { grid-template-columns: 1fr 1fr; } }
+.blog-card { transition: border-color 0.2s ease, transform 0.2s ease; }
+.blog-card:hover { border-color: rgba(245, 158, 11, 0.4) !important; transform: translateY(-2px); }
+
+.post-body { color: #d1d5db; font-size: 18px; line-height: 1.75; }
+.post-body > * + * { margin-top: 1.1em; }
+.post-body h2 { color: #fff; font-size: 27px; font-weight: 500; line-height: 1.3; margin-top: 2em; letter-spacing: -0.01em; }
+.post-body h3 { color: #f3f4f6; font-size: 21px; font-weight: 500; margin-top: 1.6em; }
+.post-body strong { color: #f3f4f6; font-weight: 600; }
+.post-body a { color: #fbbf24; text-decoration: underline; text-underline-offset: 3px; }
+.post-body ul, .post-body ol { padding-left: 1.3em; }
+.post-body ul { list-style: disc; }
+.post-body ol { list-style: decimal; }
+.post-body li + li { margin-top: 0.45em; }
+.post-body li::marker { color: #f59e0b; }
+.post-body blockquote { border-left: 3px solid #f59e0b; padding: 4px 0 4px 18px; color: #e5e7eb; font-style: italic; }
+.post-body pre {
+  background: #0a0a0a; border: 1px solid rgba(245, 158, 11, 0.2); border-radius: 12px;
+  padding: 18px 20px; overflow-x: auto; font-size: 14.5px; line-height: 1.65; white-space: pre-wrap;
+}
+.post-body code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #e5e7eb; }
+.post-body table { width: 100%; border-collapse: collapse; font-size: 15.5px; display: block; overflow-x: auto; }
+.post-body th, .post-body td { border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding: 10px 12px; text-align: left; vertical-align: top; }
+.post-body th { color: #fbbf24; font-weight: 500; }
+.post-body hr { border: 0; border-top: 1px solid rgba(255, 255, 255, 0.08); margin: 2.2em 0; }
+@media (max-width: 640px) { .post-body { font-size: 17px; } .post-body h2 { font-size: 23px; } .post-body table { font-size: 13.5px; } .post-body th, .post-body td { padding: 8px; } }

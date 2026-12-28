@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { INSTAGRAM_DM_URL, INSTAGRAM_HANDLE, PRIMARY_CTA_LABEL, PRIMARY_CTA_URL, track } from "@/lib/contact";
 import { ContactPage, NotFoundPage, PrivacyPage, TermsPage } from "@/pages/legal";
 import { BeforeAfter, Hero, HowItWorks, Pricing, SpeakNaturally } from "@/sections";
+import { BlogIndex, BlogPostPage } from "@/pages/blog";
 
 const TonifyLogo = () => (
   <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -86,6 +87,9 @@ function Navbar() {
         <span style={{ color: "#f3f4f6", fontSize: 18, fontWeight: 300, letterSpacing: "-0.02em" }}>Tonify</span>
       </a>
       <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
+        <a href="/blog" style={{ color: "#9ca3af", fontSize: 14, textDecoration: "none" }}>
+          Blog
+        </a>
         <a
           href={INSTAGRAM_DM_URL} {...track("instagram_click", "navbar")}
           className="hidden md:block"
@@ -400,7 +404,7 @@ function Footer() {
           </span>
         </div>
         <div style={{ display: "flex", gap: 24 }}>
-          {[["Privacy", "/privacy"], ["Terms", "/terms"], ["Contact", "/contact"]].map(([link, href]) => (
+          {[["Blog", "/blog"], ["Privacy", "/privacy"], ["Terms", "/terms"], ["Contact", "/contact"]].map(([link, href]) => (
             <a key={link} href={href} style={{ color: "#4b5563", fontSize: 14, textDecoration: "none", transition: "color 0.15s" }}
               onMouseEnter={e => (e.currentTarget.style.color = "#9ca3af")}
               onMouseLeave={e => (e.currentTarget.style.color = "#4b5563")}
@@ -447,7 +451,13 @@ export default function App({ path }: { path: string }) {
     "/contact": ContactPage,
   };
   if (path === "/") return <Home />;
-  const Page = pages[path] ?? NotFoundPage;
+  const blogSlug = path.startsWith("/blog/") ? path.slice("/blog/".length) : null;
+  const Page =
+    path === "/blog"
+      ? BlogIndex
+      : blogSlug
+        ? () => <BlogPostPage slug={blogSlug} />
+        : (pages[path] ?? NotFoundPage);
   return (
     <>
       <Navbar />
