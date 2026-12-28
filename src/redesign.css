@@ -1,7 +1,7 @@
 /* ---------- Layout helpers (responsive grids) ---------- */
 .hero-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 48px;
   align-items: center;
   max-width: 1180px;
@@ -55,6 +55,23 @@
 }
 @media (min-width: 860px) {
   .pricing-strip { flex-direction: row; align-items: center; justify-content: space-between; }
+}
+
+.pricing-features { display: flex; flex-wrap: wrap; gap: 8px; }
+.pricing-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+/* Phones: button and feature boxes share the card's full inner width, so every edge lines up. */
+@media (max-width: 640px) {
+  .pricing-features { flex-direction: column; }
+  .pricing-features .chip { border-radius: 14px; padding: 10px 14px; }
+  .pricing-cta { align-items: stretch; text-align: center; }
+  .pricing-cta .btn-primary { padding-left: 12px !important; padding-right: 12px !important; }
+}
+.chip svg, .chip i { flex-shrink: 0; }
+.navbar { padding-left: clamp(16px, 4vw, 40px) !important; padding-right: clamp(16px, 4vw, 40px) !important; }
+
+@media (max-width: 339px) {
+  .navbar > div { gap: 10px !important; }
+  .navbar > div a:last-child { padding: 8px 10px !important; }
 }
 
 /* ---------- Hero demo animation ---------- */

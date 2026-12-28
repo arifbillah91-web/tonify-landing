@@ -137,7 +137,7 @@ function ForAgencies() {
       padding: "96px 24px",
       borderTop: "1px solid rgba(245,158,11,0.08)",
     }}>
-      <div style={{ maxWidth: 1100, margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 64, alignItems: "center" }}>
+      <div style={{ maxWidth: 1100, margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))", gap: 64, alignItems: "center" }}>
         <div className="scroll-reveal">
           <p style={{ color: "#f59e0b", fontSize: 11, textTransform: "uppercase", letterSpacing: "0.12em", marginBottom: 16 }}>Built For</p>
           <h2 style={{ color: "#fff", fontSize: "clamp(24px,3.5vw,36px)", fontWeight: 300, marginBottom: 20, lineHeight: 1.2 }}>

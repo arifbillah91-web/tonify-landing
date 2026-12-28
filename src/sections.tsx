@@ -619,7 +619,7 @@ export function Pricing() {
           margin: "0 auto",
           border: "1px solid rgba(245,158,11,0.3)",
           borderRadius: 20,
-          padding: "36px 32px",
+          padding: "36px clamp(20px, 6vw, 32px)",
           background: "linear-gradient(135deg, rgba(245,158,11,0.08), rgba(10,10,10,0.9) 55%)",
         }}
       >
@@ -630,7 +630,7 @@ export function Pricing() {
             <p style={{ color: "#9ca3af", fontSize: 15, lineHeight: 1.6, marginBottom: 18 }}>
               Invoiced directly — start with a free sample. We're onboarding a small group of founding agencies and agreeing pricing with each one.
             </p>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+            <div className="pricing-features">
               {features.map((f) => (
                 <span key={f} className="chip">
                   <Check /> {f}
@@ -638,7 +638,7 @@ export function Pricing() {
               ))}
             </div>
           </div>
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 12 }}>
+          <div className="pricing-cta">
             <a
               href={PRIMARY_CTA_URL}
               {...track("whatsapp_click", "pricing")}
