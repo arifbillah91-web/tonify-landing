@@ -211,7 +211,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Will the content actually sound like my client?",
-    a: "Each client gets a brand profile with their tone, style rules, past writing examples and up to 30 exact brand spellings, so a name the transcript hears as \"CommFeet\" is written as \"Comfeet\". Tonify writes every draft against that profile, so your team edits lightly instead of rewriting. You always review before anything is published.",
+    a: "Each client gets a brand profile with their tone, style rules, past writing examples and up to 30 exact brand spellings, so a name the transcript hears as \"Quill Avo\" is written as \"Quillavo\". Tonify writes every draft against that profile, so your team edits lightly instead of rewriting. You always review before anything is published.",
   },
   {
     q: "Which languages does Tonify support?",

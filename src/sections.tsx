@@ -553,8 +553,8 @@ export function SpeakNaturally() {
     },
     {
       tag: "Brand spelling",
-      said: "so, umm, the CommFeet range is, like, the one people keep coming back for",
-      out: "The Comfeet range is the one people keep coming back for.",
+      said: "so, umm, the Quill Avo range is, like, the one people keep coming back for",
+      out: "The Quillavo range is the one people keep coming back for.",
     },
   ];
   return (
