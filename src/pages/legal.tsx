@@ -1,5 +1,8 @@
 import type { ReactNode } from "react";
 import {
+  CONTACT_EMAIL,
+  DEMO_URL,
+  EMAIL_URL,
   INSTAGRAM_DM_URL,
   INSTAGRAM_HANDLE,
   WHATSAPP_DISPLAY,
@@ -7,7 +10,7 @@ import {
   track,
 } from "@/lib/contact";
 
-const LAST_UPDATED = "26 November 2026";
+const LAST_UPDATED = "28 December 2026";
 
 function LegalLayout({ title, children, showUpdated = true }: { title: string; children: ReactNode; showUpdated?: boolean }) {
   return (
@@ -34,6 +37,8 @@ function ContactLine() {
     <p>
       WhatsApp: <a href={WHATSAPP_URL} {...track("whatsapp_click", "legal_page")} style={link}>{WHATSAPP_DISPLAY}</a>
       {" · "}
+      Email: <a href={EMAIL_URL} {...track("email_click", "legal_page")} style={link}>{CONTACT_EMAIL}</a>
+      {" · "}
       Instagram: <a href={INSTAGRAM_DM_URL} {...track("instagram_click", "legal_page")} style={link}>@{INSTAGRAM_HANDLE}</a>
     </p>
   );
@@ -49,9 +54,14 @@ export function PrivacyPage() {
 
       <h2 style={h2}>What we collect</h2>
       <ul style={list}>
-        <li>Contact details you share with us (name, agency name, phone number, Instagram handle).</li>
+        <li>Contact details you share with us (name, agency name, email address, phone number, Instagram handle).</li>
         <li>Recordings, transcripts and brand examples you send us to create content samples.</li>
-        <li>Basic, anonymous website usage data from our hosting provider.</li>
+        <li>
+          Website usage data, collected with Umami Analytics: pages viewed, referring site, country,
+          browser and device type, and taps on our contact links and FAQ. Umami does not use cookies,
+          and we do not use this data to identify you.
+        </li>
+        <li>Basic technical data from our hosting provider.</li>
       </ul>
 
       <h2 style={h2}>How we use it</h2>
@@ -63,13 +73,15 @@ export function PrivacyPage() {
 
       <h2 style={h2}>Who processes it</h2>
       <p>
-        Recordings are processed by third-party transcription and AI providers, and the website is
-        hosted by a third-party hosting provider. They process data only to provide their service to us.
+        Recordings are processed by third-party transcription and AI providers, website analytics are
+        processed by Umami, and the website is hosted by a third-party hosting provider. They process data only to provide their service to us.
       </p>
 
       <h2 style={h2}>Keeping and deleting data</h2>
       <p>
-        We keep sample files only as long as needed to deliver your sample. You can ask us to delete
+        Audio uploaded to Tonify is kept in private storage and deleted after processing. Transcripts
+        and drafts are kept so you can use them. For recordings you send us by message or email, we
+        keep sample files only as long as needed to deliver your sample. You can ask us to delete
         your data at any time and we will confirm once it is deleted.
       </p>
 
@@ -135,6 +147,14 @@ export function ContactPage() {
           <div style={{ color: "#fbbf24", fontWeight: 600, marginBottom: 4 }}>WhatsApp</div>
           <div style={{ color: "#d1d5db" }}>{WHATSAPP_DISPLAY}</div>
         </a>
+        <a href={EMAIL_URL} {...track("email_click", "contact_page")} style={card}>
+          <div style={{ color: "#fbbf24", fontWeight: 600, marginBottom: 4 }}>Email</div>
+          <div style={{ color: "#d1d5db" }}>{CONTACT_EMAIL}</div>
+        </a>
+        <a href={DEMO_URL} {...track("demo_click", "contact_page")} style={card}>
+          <div style={{ color: "#fbbf24", fontWeight: 600, marginBottom: 4 }}>Book a demo</div>
+          <div style={{ color: "#d1d5db" }}>Email us two or three times that suit you</div>
+        </a>
         <a href={INSTAGRAM_DM_URL} {...track("instagram_click", "contact_page")} style={card}>
           <div style={{ color: "#fbbf24", fontWeight: 600, marginBottom: 4 }}>Instagram DM</div>
           <div style={{ color: "#d1d5db" }}>@{INSTAGRAM_HANDLE}</div>
@@ -142,8 +162,8 @@ export function ContactPage() {
       </div>
       <h2 style={h2}>How the free sample works</h2>
       <ol style={{ ...list, listStyle: "decimal" }}>
-        <li>Message us on WhatsApp or Instagram with your agency name.</li>
-        <li>Send one client recording: a podcast, interview, client call or voice note, in English, Urdu or both.</li>
+        <li>Message us on WhatsApp, email or Instagram with your agency name.</li>
+        <li>Send one client recording: a podcast, interview, client call or voice note, in English.</li>
         <li>Share a few past posts from that client so we can match their voice.</li>
         <li>We send back a LinkedIn post, an Instagram script and a newsletter draft. No commitment.</li>
       </ol>
@@ -151,9 +171,8 @@ export function ContactPage() {
       <p>
         Tonify is built for digital marketing agencies that manage content for several clients and
         want to publish more without hiring more writers. We are onboarding a small group of founding
-        agencies in Pakistan first.
+        agencies.
       </p>
-      <p style={{ color: "#6b7280", fontSize: 14, marginTop: 32 }}>Based in Lahore, Pakistan.</p>
     </LegalLayout>
   );
 }

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { INSTAGRAM_DM_URL, INSTAGRAM_HANDLE, PRIMARY_CTA_LABEL, PRIMARY_CTA_URL, track } from "@/lib/contact";
 import { ContactPage, NotFoundPage, PrivacyPage, TermsPage } from "@/pages/legal";
-import { BeforeAfter, Hero, HowItWorks, Pricing, SpeakNaturally } from "@/sections";
+import { BeforeAfter, EmailOrDemo, Hero, HowItWorks, Pricing, SpeakNaturally } from "@/sections";
 import { BlogIndex, BlogPostPage } from "@/pages/blog";
 
 const TonifyLogo = () => (
@@ -126,7 +126,9 @@ function ForAgencies() {
     "Multiple client profiles in one dashboard",
     "Brand voice preserved across every output",
     "Drafts in minutes, not hours",
-    "Delivery to ClickUp & Slack (coming soon)",
+    "Up to 30 exact brand spellings per client",
+    "Send drafts to Zapier, Make or your own tools as signed JSON (job.completed webhook)",
+    "Slack delivery (coming soon)",
   ];
 
   return (
@@ -135,7 +137,7 @@ function ForAgencies() {
       padding: "96px 24px",
       borderTop: "1px solid rgba(245,158,11,0.08)",
     }}>
-      <div style={{ maxWidth: 1100, margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 64, alignItems: "center" }}>
+      <div style={{ maxWidth: 1100, margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))", gap: 64, alignItems: "center" }}>
         <div className="scroll-reveal">
           <p style={{ color: "#f59e0b", fontSize: 11, textTransform: "uppercase", letterSpacing: "0.12em", marginBottom: 16 }}>Built For</p>
           <h2 style={{ color: "#fff", fontSize: "clamp(24px,3.5vw,36px)", fontWeight: 300, marginBottom: 20, lineHeight: 1.2 }}>
@@ -163,7 +165,7 @@ function ForAgencies() {
             <div style={{ display: "grid", gap: 10 }}>
               {[
                 { name: "Dental clinic", tone: "Warm · simple · reassuring", initials: "DC", active: false },
-                { name: "Real estate developer", tone: "Confident · local · premium", initials: "RE", active: true },
+                { name: "Real estate developer", tone: "Confident · polished · premium", initials: "RE", active: true },
                 { name: "Fintech startup", tone: "Sharp · data-led · direct", initials: "FS", active: false },
               ].map((c) => (
                 <div
@@ -209,31 +211,35 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Will the content actually sound like my client?",
-    a: "Each client gets a brand profile with their tone, style rules and past writing examples. Tonify writes every draft against that profile, so your team edits lightly instead of rewriting. You always review before anything is published.",
+    a: "Each client gets a brand profile with their tone, style rules, past writing examples and up to 30 exact brand spellings, so a name the transcript hears as \"Quill Avo\" is written as \"Quillavo\". Tonify writes every draft against that profile, so your team edits lightly instead of rewriting. You always review before anything is published.",
   },
   {
-    q: "Does Tonify work with Urdu or mixed Urdu-English recordings?",
-    a: "Yes. You can upload recordings in English, Urdu or a natural mix of both, the way most Pakistani clients actually speak.",
+    q: "Which languages does Tonify support?",
+    a: "English. Upload English recordings and get drafts written in English.",
   },
   {
     q: "What kind of recordings can I upload?",
-    a: "Podcasts, client calls, interviews, webinars and voice notes in MP3, WAV or M4A format.",
+    a: "Podcasts, client calls, interviews, webinars and voice notes in MP3, WAV, M4A, or MP4 — up to 50 MB or 60 minutes. Use MP3 or M4A for long recordings, because WAV files reach 50 MB quickly.",
   },
   {
     q: "How is Tonify different from other content repurposing tools?",
-    a: "Tonify is built for agencies managing many client voices, with a brand profile per client. For agencies in Pakistan it also supports Urdu-English recordings, local onboarding and support, and payment in PKR or USD.",
+    a: "Tonify is built for agencies managing many client voices, with a brand profile per client. It starts from recordings rather than a blank prompt, and one upload gives you three drafts written against that client's profile.",
+  },
+  {
+    q: "Can Tonify send drafts to our other tools?",
+    a: "Yes. Connect a custom webhook and send a finished job to Zapier, Make or your own tools in one click. Each delivery is signed JSON with a job.completed event, so your system can verify it came from Tonify. Slack delivery is coming soon.",
   },
   {
     q: "How much does Tonify cost?",
-    a: "Tonify is in early access and pricing is agreed with each founding agency. Pakistani agencies can pay in PKR or USD. Message us on WhatsApp for a quote.",
+    a: "Tonify is in early access. Founding-agency pricing is in USD, agreed with each agency and invoiced directly. Message us on WhatsApp or by email for a quote.",
   },
   {
     q: "Can I try Tonify before paying?",
-    a: "Yes. Send us one client recording on WhatsApp and we will send back a free sample: a LinkedIn post, an Instagram script and a newsletter. There is no commitment.",
+    a: "Yes. Send us one client recording on WhatsApp or by email and we will send back a free sample: a LinkedIn post, an Instagram script and a newsletter. There is no commitment.",
   },
   {
     q: "What happens to my clients' recordings?",
-    a: "We use recordings only to create your content and never sell your data. You can ask us to delete your files at any time. See our Privacy Policy for details.",
+    a: "We use recordings only to create your content and never sell your data. Audio uploaded to Tonify is kept in private storage and deleted after processing. Transcripts and drafts are kept so your team can use them, and you can ask us to delete them at any time. See our Privacy Policy for details.",
   },
 ];
 
@@ -327,7 +333,10 @@ function FinalCTA() {
             {PRIMARY_CTA_LABEL}
           </a>
           <p style={{ color: "#4b5563", fontSize: 14, marginTop: 16 }}>
-            Early access · No commitment · We reply on WhatsApp
+            Early access · No commitment · We reply on WhatsApp or email
+          </p>
+          <p style={{ color: "#6b7280", fontSize: 14, marginTop: 8 }}>
+            <EmailOrDemo location="final_cta" />
           </p>
         </div>
       </div>
@@ -369,9 +378,6 @@ function Founder() {
             Every founding agency works directly with the founder: voice-profile setup, your free sample and support.
           </p>
         </div>
-        <p style={{ color: "#6b7280", fontSize: 13, textAlign: "center", marginTop: 16, marginBottom: 0 }}>
-          Built in Lahore · supporting agencies in Pakistan first
-        </p>
       </div>
     </section>
   );
