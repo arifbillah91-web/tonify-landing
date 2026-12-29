@@ -22,12 +22,14 @@ export const INSTAGRAM_HANDLE = "tonifyai";
 export const INSTAGRAM_URL = `https://instagram.com/${INSTAGRAM_HANDLE}`;
 export const INSTAGRAM_DM_URL = `https://ig.me/m/${INSTAGRAM_HANDLE}`;
 
-// Primary call to action for the whole site (app is not live yet).
-export const PRIMARY_CTA_URL = WHATSAPP_URL;
-export const PRIMARY_CTA_LABEL = "Get a free sample";
+// The app. "Start free trial" is the main call to action across the site.
+export const TRIAL_URL = "https://app.tonifyai.com/auth/signup";
+export const LOGIN_URL = "https://app.tonifyai.com/login";
+// Second option: a free sample made by us, requested on WhatsApp.
+export const SAMPLE_URL = WHATSAPP_URL;
 
 // Umami analytics: spread onto a link to record a tap, e.g. {...track("whatsapp_click", "hero")}.
-export const track = (event: "whatsapp_click" | "instagram_click" | "email_click" | "demo_click", location: string) => ({
+export const track = (event: "trial_click" | "login_click" | "whatsapp_click" | "instagram_click" | "email_click" | "demo_click", location: string) => ({
   "data-umami-event": event,
   "data-umami-event-location": location,
 });

@@ -1,4 +1,4 @@
-import { PRIMARY_CTA_LABEL, PRIMARY_CTA_URL, track } from "@/lib/contact";
+import { SAMPLE_URL, TRIAL_URL, track } from "@/lib/contact";
 import { POSTS, formatDate, getPost, type Post } from "@/lib/blog";
 import { SITE_URL } from "@/lib/seo";
 import { NotFoundPage } from "@/pages/legal";
@@ -35,7 +35,7 @@ export function BlogIndex() {
     <main style={{ background: "#000", minHeight: "100vh", padding: "120px 24px 96px" }}>
       <div style={{ maxWidth: 1000, margin: "0 auto" }}>
         <p style={{ color: AMBER, fontSize: 11, textTransform: "uppercase", letterSpacing: "0.12em", marginBottom: 14 }}>Tonify blog</p>
-        <h1 style={{ color: "#fff", fontSize: "clamp(32px,4.5vw,48px)", fontWeight: 300, letterSpacing: "-0.03em", marginBottom: 14 }}>
+        <h1 style={{ color: "#fff", fontSize: "clamp(32px,4.5vw,48px)", fontWeight: 700, letterSpacing: "-0.035em", marginBottom: 14 }}>
           Content playbooks for agencies
         </h1>
         <p style={{ color: "#9ca3af", fontSize: 17, lineHeight: 1.6, maxWidth: 620, marginBottom: 48 }}>
@@ -81,7 +81,7 @@ export function BlogPostPage({ slug }: { slug: string }) {
           style={{
             color: "#fff",
             fontSize: "clamp(30px,4.4vw,46px)",
-            fontWeight: 300,
+            fontWeight: 700,
             letterSpacing: "-0.03em",
             lineHeight: 1.12,
             margin: "24px 0 16px",
@@ -107,16 +107,20 @@ export function BlogPostPage({ slug }: { slug: string }) {
         >
           <p style={{ color: "#f3f4f6", fontSize: 19, fontWeight: 500, marginBottom: 8 }}>Want to see this done for one of your clients?</p>
           <p style={{ color: "#9ca3af", fontSize: 15, lineHeight: 1.6, marginBottom: 18 }}>
-            Send us one client recording. We'll send back a LinkedIn post, an Instagram script and a newsletter written in
-            that client's voice. Free, no commitment.
+            Upload one client recording and get a LinkedIn post, a reel script and a newsletter in that client's voice. The
+            trial is 14 days and 60 minutes, with no card. If you'd rather not sign up yet,{" "}
+            <a href={SAMPLE_URL} {...track("whatsapp_click", `blog:${post.slug}`)} style={{ color: AMBER }}>
+              ask us for a free sample
+            </a>
+            .
           </p>
           <a
-            href={PRIMARY_CTA_URL}
-            {...track("whatsapp_click", `blog:${post.slug}`)}
+            href={TRIAL_URL}
+            {...track("trial_click", `blog:${post.slug}`)}
             className="btn-primary"
             style={{ display: "inline-block", background: AMBER, color: "#000", fontWeight: 600, fontSize: 15, padding: "12px 24px", borderRadius: 12, textDecoration: "none" }}
           >
-            {PRIMARY_CTA_LABEL} →
+            Start free trial
           </a>
         </aside>
 
