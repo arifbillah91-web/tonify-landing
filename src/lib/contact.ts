@@ -29,7 +29,7 @@ export const LOGIN_URL = "https://app.tonifyai.com/login";
 export const SAMPLE_URL = WHATSAPP_URL;
 
 // Umami analytics: spread onto a link to record a tap, e.g. {...track("whatsapp_click", "hero")}.
-export const track = (event: "trial_click" | "login_click" | "whatsapp_click" | "instagram_click" | "email_click" | "demo_click", location: string) => ({
+export const track = (event: "trial_click" | "login_click" | "whatsapp_click" | "instagram_click" | "email_click" | "demo_click" | "reel_play", location: string) => ({
   "data-umami-event": event,
   "data-umami-event-location": location,
 });

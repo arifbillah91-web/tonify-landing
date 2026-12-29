@@ -176,6 +176,39 @@ export function Hero() {
 
 /* ------------------------------------------------------------------ */
 
+const focusOnMount = (el: HTMLVideoElement | null) => el?.focus();
+
+/** Our founder's reel. Nothing but the still image loads until someone presses play. */
+function Reel() {
+  const [playing, setPlaying] = useState(false);
+  return (
+    <figure className="reel">
+      {playing ? (
+        <video
+          src="/video/founder-reel.mp4"
+          poster="/video/founder-reel.jpg"
+          width={720}
+          height={900}
+          controls
+          autoPlay
+          playsInline
+          ref={focusOnMount}
+          aria-label="Our founder's reel about Tonify, 52 seconds, with captions"
+        />
+      ) : (
+        <button type="button" onClick={() => setPlaying(true)} aria-label="Play our founder's reel, 52 seconds, with sound and captions" {...track("reel_play", "sample")}>
+          <img src="/video/founder-reel.jpg" alt="" width={720} height={900} loading="lazy" decoding="async" />
+          <span className="reel-play" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20"><path d="M7 4.5v15l12-7.5z" fill="currentColor" /></svg>
+            Play, 0:52
+          </span>
+        </button>
+      )}
+      <figcaption>Hear it in his own voice. This is the reel we made from the same recording, cut down to 52 seconds.</figcaption>
+    </figure>
+  );
+}
+
 export function Sample() {
   const [tab, setTab] = useState<Tab>("linkedin");
   const Body = TEXT[tab];
@@ -200,6 +233,7 @@ export function Sample() {
               product for my own posts. <mark>If it doesn't sound like me, I will know before any customer does.</mark>”
             </p>
             <p className="aside">The transcript as it came out, repeats included. The pen marks are ours.</p>
+            <Reel />
           </div>
           <div className="wrote">
             <div className="tabs" role="tablist" aria-label="Drafts">

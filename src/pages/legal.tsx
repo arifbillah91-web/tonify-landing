@@ -64,7 +64,7 @@ export function PrivacyPage() {
         <li>How your account is used, such as minutes, jobs and security logs.</li>
         <li>
           Website usage data, collected with Umami Analytics: pages viewed, referring site, country,
-          browser and device type, and taps on our contact links and FAQ. Umami does not use cookies,
+          browser and device type, and taps on our contact links, video and FAQ. Umami does not use cookies,
           and we do not use this data to identify you.
         </li>
         <li>Basic technical data from our hosting provider.</li>
