@@ -250,7 +250,7 @@ function Reel() {
           </button>
         )}
         <figcaption>
-          The reel we made from the same recording, cut down to 52 seconds. We lowered the pitch of his voice and added music.
+          The reel we made from the same recording, cut down to 52 seconds. We adjusted the sound of his voice and added music.
         </figcaption>
       </figure>
       <details className="reel-text">
