@@ -165,10 +165,8 @@ export function Hero() {
             <a className="btn" href={TRIAL_URL} {...track("trial_click", "hero")}>Start free trial</a>
             <a className="btn-line" href="#sample">Read the full sample</a>
           </div>
-          <div className="hero-fine">
-            <p className="fine">14 days and 60 minutes of audio. No card needed. English recordings.</p>
-            <p className="fine"><OtherWays location="hero" />.</p>
-          </div>
+          <p className="fine hero-terms">14 days and 60 minutes of audio. No card needed. English recordings.</p>
+          <p className="fine hero-other"><OtherWays location="hero" />.</p>
         </div>
         <Desk />
       </div>

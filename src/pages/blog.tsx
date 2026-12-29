@@ -32,7 +32,7 @@ function PostCard({ post }: { post: Post }) {
 
 export function BlogIndex() {
   return (
-    <main style={{ background: "#000", minHeight: "100vh", padding: "120px 24px 96px" }}>
+    <main id="content" tabIndex={-1} style={{ background: "#000", minHeight: "100vh", padding: "120px 24px 96px" }}>
       <div style={{ maxWidth: 1000, margin: "0 auto" }}>
         <p style={{ color: AMBER, fontSize: 11, textTransform: "uppercase", letterSpacing: "0.12em", marginBottom: 14 }}>Tonify blog</p>
         <h1 style={{ color: "#fff", fontSize: "clamp(32px,4.5vw,48px)", fontWeight: 700, letterSpacing: "-0.035em", marginBottom: 14 }}>
@@ -71,7 +71,7 @@ export function BlogPostPage({ slug }: { slug: string }) {
   };
 
   return (
-    <main style={{ background: "#000", minHeight: "100vh", padding: "112px 24px 96px" }}>
+    <main id="content" tabIndex={-1} style={{ background: "#000", minHeight: "100vh", padding: "112px 24px 96px" }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <article style={{ maxWidth: 720, margin: "0 auto" }}>
         <a href="/blog" style={{ color: "#9ca3af", fontSize: 14, textDecoration: "none" }}>

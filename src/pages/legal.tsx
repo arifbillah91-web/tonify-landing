@@ -15,7 +15,7 @@ const LAST_UPDATED = "30 December 2026";
 
 function LegalLayout({ title, children, showUpdated = true }: { title: string; children: ReactNode; showUpdated?: boolean }) {
   return (
-    <main style={{ background: "#000", minHeight: "100vh", padding: "120px 24px 80px" }}>
+    <main id="content" tabIndex={-1} style={{ background: "#000", minHeight: "100vh", padding: "120px 24px 80px" }}>
       <article style={{ maxWidth: 720, margin: "0 auto", color: "#d1d5db", fontSize: 15, lineHeight: 1.75 }}>
         <h1 style={{ color: "#fff", fontSize: "clamp(28px,4vw,40px)", fontWeight: 700, letterSpacing: "-0.03em", marginBottom: 8 }}>{title}</h1>
         {showUpdated ? (

@@ -37,7 +37,9 @@ const TonifyLogo = () => (
 
 function Navbar() {
   return (
-    <nav className="nav">
+    <>
+    <a className="skip" href="#content">Skip to content</a>
+    <nav className="nav" aria-label="Main">
       <a href="/" className="brand"><TonifyLogo /><span>Tonify</span></a>
       <div>
         <a href="/blog" className="nav-blog">Blog</a>
@@ -45,6 +47,7 @@ function Navbar() {
         <a href={TRIAL_URL} {...track("trial_click", "navbar")} className="btn btn-small">Start free trial</a>
       </div>
     </nav>
+    </>
   );
 }
 
@@ -158,7 +161,7 @@ function Home() {
   return (
     <>
       <Navbar />
-      <main>
+      <main id="content" tabIndex={-1}>
         <Hero />
         <HowItWorks />
         <Sample />
