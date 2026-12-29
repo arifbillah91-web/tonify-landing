@@ -8,22 +8,22 @@ export const PAGE_META: Record<string, PageMeta> = {
   "/": {
     title: "AI Content Repurposing Tool for Marketing Agencies | Tonify",
     description:
-      "Turn client podcasts, calls and interviews into LinkedIn posts, Instagram scripts and newsletters in each client's brand voice. Built for marketing agencies.",
+      "Turn client calls and interviews into LinkedIn posts, reel scripts and newsletters in each client's voice. 14-day free trial for agencies, no card.",
   },
   "/contact": {
-    title: "Contact Tonify | Get a Free AI Content Sample for Your Agency",
+    title: "Contact Tonify | Free Trial or Free Sample for Agencies",
     description:
-      "Message Tonify on WhatsApp or email, or book a demo. Send one client recording and get a free LinkedIn post, Instagram script and newsletter written in your client's voice.",
+      "Message Tonify on WhatsApp or email, book a demo, start a free trial or ask for a free sample made from one client recording.",
   },
   "/privacy": {
     title: "Privacy Policy | Tonify AI Content Repurposing for Agencies",
     description:
-      "How Tonify collects, uses and protects the contact details and client recordings that agencies share with us, and how to ask us to delete your data.",
+      "How Tonify collects, uses and protects account details and client recordings, what is deleted after processing, and how to ask us to delete your data.",
   },
   "/terms": {
     title: "Terms of Use | Tonify AI Content Repurposing for Agencies",
     description:
-      "Terms for using Tonify during early access: free samples, who owns the content we create, pricing agreed in writing, and reviewing AI drafts before publishing.",
+      "Terms for using Tonify: the free trial, free samples, who owns the content, pricing agreed in writing, and reviewing AI drafts before publishing.",
   },
 };
 

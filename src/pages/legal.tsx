@@ -7,16 +7,17 @@ import {
   INSTAGRAM_HANDLE,
   WHATSAPP_DISPLAY,
   WHATSAPP_URL,
+  TRIAL_URL,
   track,
 } from "@/lib/contact";
 
-const LAST_UPDATED = "28 December 2026";
+const LAST_UPDATED = "30 December 2026";
 
 function LegalLayout({ title, children, showUpdated = true }: { title: string; children: ReactNode; showUpdated?: boolean }) {
   return (
-    <main style={{ background: "#000", minHeight: "100vh", padding: "120px 24px 80px" }}>
+    <main id="content" tabIndex={-1} style={{ background: "#000", minHeight: "100vh", padding: "120px 24px 80px" }}>
       <article style={{ maxWidth: 720, margin: "0 auto", color: "#d1d5db", fontSize: 15, lineHeight: 1.75 }}>
-        <h1 style={{ color: "#fff", fontSize: "clamp(28px,4vw,40px)", fontWeight: 300, marginBottom: 8 }}>{title}</h1>
+        <h1 style={{ color: "#fff", fontSize: "clamp(28px,4vw,40px)", fontWeight: 700, letterSpacing: "-0.03em", marginBottom: 8 }}>{title}</h1>
         {showUpdated ? (
           <p style={{ color: "#6b7280", fontSize: 13, marginBottom: 40 }}>Last updated: {LAST_UPDATED}</p>
         ) : (
@@ -48,17 +49,22 @@ export function PrivacyPage() {
   return (
     <LegalLayout title="Privacy Policy">
       <p>
-        Tonify is an early-access AI content tool for marketing agencies. This page explains what
-        information we collect and how we use it.
+        Tonify is an AI content tool for marketing agencies. This page explains what information we
+        collect on this website and in the Tonify app, and how we use it.
       </p>
 
       <h2 style={h2}>What we collect</h2>
       <ul style={list}>
         <li>Contact details you share with us (name, agency name, email address, phone number, Instagram handle).</li>
-        <li>Recordings, transcripts and brand examples you send us to create content samples.</li>
+        <li>Account details you enter when you sign up for the app (name, agency name, email address) and your login details.</li>
+        <li>
+          Client profiles, recordings, transcripts and drafts you create in the app, and recordings and brand
+          examples you send us for a free sample.
+        </li>
+        <li>How your account is used, such as minutes, jobs and security logs.</li>
         <li>
           Website usage data, collected with Umami Analytics: pages viewed, referring site, country,
-          browser and device type, and taps on our contact links and FAQ. Umami does not use cookies,
+          browser and device type, and taps on our contact links, video and FAQ. Umami does not use cookies,
           and we do not use this data to identify you.
         </li>
         <li>Basic technical data from our hosting provider.</li>
@@ -66,7 +72,8 @@ export function PrivacyPage() {
 
       <h2 style={h2}>How we use it</h2>
       <ul style={list}>
-        <li>To reply to you and create the samples or content you ask for.</li>
+        <li>To run your account, create the drafts or samples you ask for, and reply to you.</li>
+        <li>To send account emails, such as your sign-up code, and to keep the app secure.</li>
         <li>To improve Tonify's output quality for your account.</li>
       </ul>
       <p style={{ marginTop: 12 }}>We do not sell your data or your clients' data.</p>
@@ -74,7 +81,8 @@ export function PrivacyPage() {
       <h2 style={h2}>Who processes it</h2>
       <p>
         Recordings are processed by third-party transcription and AI providers, website analytics are
-        processed by Umami, and the website is hosted by a third-party hosting provider. They process data only to provide their service to us.
+        processed by Umami, and third-party providers host the website, the app and its database and send
+        our account emails. They process data only to provide their service to us.
       </p>
 
       <h2 style={h2}>Keeping and deleting data</h2>
@@ -95,9 +103,17 @@ export function TermsPage() {
   return (
     <LegalLayout title="Terms of Use">
       <p>
-        Tonify is in early access. By using this website or sending us material for a sample, you
+        By using this website, signing up for the Tonify app or sending us material for a sample, you
         agree to these terms.
       </p>
+
+      <h2 style={h2}>Free trial</h2>
+      <ul style={list}>
+        <li>The trial lasts 14 days and includes 60 minutes of audio. No payment card is needed.</li>
+        <li>One minute of audio uses one minute of credit, rounded up. Minutes for failed jobs are refunded.</li>
+        <li>We limit the number of new trials each day and may place sign-ups on a waitlist.</li>
+        <li>Keep your login details private. You are responsible for what is done with your account.</li>
+      </ul>
 
       <h2 style={h2}>Free samples</h2>
       <p>Samples are free and carry no obligation to buy.</p>
@@ -110,11 +126,11 @@ export function TermsPage() {
       </ul>
 
       <h2 style={h2}>Pricing</h2>
-      <p>Early-access pricing is agreed with each agency in writing before any paid work begins.</p>
+      <p>Pricing is agreed with each agency in writing and invoiced directly before any paid use begins.</p>
 
-      <h2 style={h2}>Early-access service</h2>
+      <h2 style={h2}>The service</h2>
       <p>
-        Features may change while Tonify is in early access. The service is provided as is, and we
+        Features may change as Tonify develops. The service is provided as is, and we
         are not liable for indirect losses arising from its use.
       </p>
 
@@ -139,8 +155,9 @@ export function ContactPage() {
   return (
     <LegalLayout title="Contact" showUpdated={false}>
       <p style={{ marginBottom: 32 }}>
-        Want a free sample? Send us one client recording and we'll send back a LinkedIn post,
-        Instagram script and newsletter in that client's voice.
+        You can <a href={TRIAL_URL} {...track("trial_click", "contact_page")} style={link}>start a free trial</a> yourself:
+        14 days, 60 minutes of audio, no card. Or send us one client recording and we'll send back a
+        LinkedIn post, a reel script and a newsletter in that client's voice.
       </p>
       <div style={{ display: "grid", gap: 16 }}>
         <a href={WHATSAPP_URL} {...track("whatsapp_click", "contact_page")} style={card}>

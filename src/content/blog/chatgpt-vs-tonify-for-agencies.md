@@ -57,9 +57,9 @@ Tonify is built for one job: turning client recordings into content that sounds 
 - **One recording in, three drafts out.** Upload a call, podcast or voice note and get a LinkedIn post, an Instagram script and a newsletter, all written against that client's profile.
 - **Made for recordings.** It works from how clients actually talk, fillers and all, rather than starting from a blank prompt.
 - **The same starting point every time.** Every draft is written against the same saved profile, so the voice doesn't depend on who set up the prompt that day.
-- **Founder-led onboarding and support** while Tonify is in early access.
+- **A free trial you can start yourself**: 14 days and 60 minutes of audio, no card. The founder answers support questions directly.
 
-What Tonify is *not*: a general assistant. It won't write your proposals, analyse a spreadsheet or answer random questions. It's also in early access, so it does fewer things than a mature platform. It's narrow on purpose.
+What Tonify is *not*: a general assistant. It won't write your proposals, analyse a spreadsheet or answer random questions. It's also a young product, so it does fewer things than a mature platform. It works in English, and each agency has one login for now. It's narrow on purpose.
 
 ## Side-by-side
 
