@@ -14,8 +14,8 @@ export const EMAIL_URL = mailto(
   "Hi Tonify, I run an agency and would like a free sample.\n\nAgency name:\nWebsite:"
 );
 export const DEMO_URL = mailto(
-  "Book a Tonify demo",
-  "Hi Tonify, I'd like to book a demo.\n\nAgency name:\nTime zone:\nTwo or three times that suit me:"
+  "Tonify demo request",
+  "Hi Tonify, I'd like to ask for a demo.\n\nAgency name:\nTime zone:\nTwo or three times that suit me:"
 );
 
 export const INSTAGRAM_HANDLE = "tonifyai";
@@ -29,7 +29,12 @@ export const LOGIN_URL = "https://app.tonifyai.com/login";
 export const SAMPLE_URL = WHATSAPP_URL;
 
 // Umami analytics: spread onto a link to record a tap, e.g. {...track("whatsapp_click", "hero")}.
-export const track = (event: "trial_click" | "login_click" | "whatsapp_click" | "instagram_click" | "email_click" | "demo_click" | "reel_play", location: string) => ({
+export const track = (event: "trial_click" | "login_click" | "whatsapp_click" | "instagram_click" | "email_click" | "demo_click", location: string) => ({
   "data-umami-event": event,
   "data-umami-event-location": location,
 });
+
+// For events that are not a click on a link, such as a video that finishes playing.
+export const trackNow = (event: "reel_play" | "reel_finished", data: Record<string, string>) => {
+  (window as { umami?: { track?: (name: string, data: Record<string, string>) => void } }).umami?.track?.(event, data);
+};

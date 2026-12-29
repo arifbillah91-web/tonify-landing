@@ -73,6 +73,9 @@ main > .hero { padding: 116px 0 88px; overflow: hidden; }
 .tape-head { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; }
 .tape-wave { display: flex; align-items: center; gap: 3px; height: 44px; margin: 8px 0 14px; }
 .tape-wave i { flex: 1; background: #000; min-width: 2px; }
+.tape-play { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 12px; padding: 0 16px 0 12px; border: 0; border-radius: 6px; background: #000; color: #fff; font: inherit; font-size: 15.5px; font-weight: 600; cursor: pointer; }
+.tape-play:hover { background: #2a2a28; }
+.tape-play:focus-visible { outline-color: #000; }
 .tape-text { font-size: 17px; line-height: 1.75; font-weight: 500; }
 /* The three sheets share one grid cell, so the stack is always as tall as the longest draft and nothing is cut. */
 .stack { display: grid; margin: -14px 0 0 6%; }
@@ -129,10 +132,18 @@ main > .light { background: var(--light); color: #161615; }
 .said > p:not(.aside) { font-size: 18px; line-height: 1.95; }
 .aside { margin-top: 20px; font-size: 14.5px; color: #55554f; }
 .reel { margin: 36px 0 0; max-width: 340px; }
+.reel figure { margin: 0; }
 .reel button { position: relative; display: block; width: 100%; padding: 0; border: 0; background: #000; cursor: pointer; }
 .reel img, .reel video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; background: #000; }
 .reel-play { position: absolute; left: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px 0 14px; border-radius: 6px; background: var(--amber); color: #000; font-size: 16px; font-weight: 600; }
 .reel button:hover .reel-play { background: var(--amber-lift); }
+.reel-text { margin-top: 12px; border-color: #c6c6c1; }
+.reel-text:last-child { border-color: #c6c6c1; }
+.reel-text summary { color: #161615; font-size: 16px; padding: 12px 36px 12px 0; }
+.reel-text summary:hover { color: #000; text-decoration: underline; }
+.reel-text summary::after { color: #161615; top: 8px; }
+.reel-text summary:focus-visible { outline-color: #000; }
+.reel-text p { color: #3b3b37; font-size: 16px; padding: 0 0 12px; }
 .reel button:focus-visible, .reel video:focus-visible { outline: 3px solid #000; outline-offset: 3px; }
 .reel figcaption { margin-top: 12px; font-size: 14.5px; line-height: 1.5; color: #55554f; }
 .wrote { min-width: 0; }
@@ -220,6 +231,8 @@ summary::-webkit-details-marker { display: none; }
 summary::after { content: "+"; position: absolute; right: 6px; top: 14px; font-size: 24px; font-weight: 400; line-height: 1.2; color: var(--amber); }
 details[open] summary::after { content: "\2212"; }
 summary:hover { color: var(--amber-lift); }
+.faq-in details p a { color: #fff; text-decoration: underline; text-decoration-color: var(--amber); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.faq-in details p a:hover { color: var(--amber-lift); }
 details p { color: #cfcfcb; font-size: 16.5px; line-height: 1.6; padding: 0 40px 22px 0; max-width: 66ch; }
 @media (min-width: 920px) { .faq-in { grid-template-columns: 1fr 1.9fr; gap: 72px; } .faq-in h2 { position: sticky; top: 104px; align-self: start; } }
 
@@ -232,6 +245,7 @@ main > .last { padding-top: 40px; }
 .foot .wrap > div { display: flex; flex-wrap: wrap; gap: 0 8px; margin: 0 -10px; }
 .foot a { color: inherit; }
 .foot .wrap > div a { text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; }
+.foot .wrap > span a { display: inline-flex; align-items: center; min-height: 44px; }
 .foot a:hover { color: #fff; }
 
 @media (max-width: 420px) {
