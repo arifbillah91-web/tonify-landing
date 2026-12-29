@@ -61,6 +61,30 @@ const FAQS: { q: string; a: string }[] = [
     a: "The drafts start from what your client said, and each client has a profile with tone words, style rules, up to 3 example posts and up to 30 correct spellings. You should still read every draft before it goes out. Expect to polish, not to start again.",
   },
   {
+    q: "Why not just use ChatGPT?",
+    a: "ChatGPT is a strong general tool, and for two or three clients it may be all you need. Tonify is narrower. It keeps a saved voice profile for each client and turns one recording into three drafts written against it, so the voice doesn't depend on who wrote the prompt that day. Our [ChatGPT vs Tonify comparison](/blog/chatgpt-vs-tonify-for-agencies) covers when each one makes sense.",
+  },
+  {
+    q: "How do I set up a client's voice?",
+    a: "Add a few tone words, the client's style rules, up to 3 example posts and the correct spelling of their names and products. Our [client voice profile template](/blog/client-voice-profile-template) shows you what to collect before you start.",
+  },
+  {
+    q: "What should we record with the client?",
+    a: "Any recording where the client talks in their own words, such as a call, interview, podcast or voice note. Opinions and real stories make the best drafts. Our list of [25 questions to ask clients](/blog/questions-to-ask-clients-for-content) helps you get them in one call.",
+  },
+  {
+    q: "How do I turn one client call into more content?",
+    a: "Upload the call and Tonify writes a LinkedIn post, a reel script and a newsletter from it. A longer call often covers several topics, so there may be more to use than one set of drafts. Our guide to [turning one client call into a month of content](/blog/client-call-to-month-of-content) shows how to plan the call and use what you get.",
+  },
+  {
+    q: "Can I turn a podcast or webinar into a LinkedIn post?",
+    a: "Yes. Upload the audio, or an MP4 video, up to 50 MB and 60 minutes. You get a LinkedIn post, plus a reel script and a newsletter from the same recording. If the video file is too big, export the sound as an MP3 or M4A and upload that.",
+  },
+  {
+    q: "Does Tonify post to LinkedIn or Instagram for me?",
+    a: "No. Tonify writes the drafts and you stay in control of what goes out. Copy each draft with one click, or send all three to your own tools by webhook, then review and publish them yourself.",
+  },
+  {
     q: "What do I get in the free trial?",
     a: "14 days and 60 minutes of audio. You sign up yourself with a code we email you, and you don't need a card. If the code doesn't arrive, check your spam folder. We open a limited number of new trials each day, so you may be put on a short waitlist.",
   },
@@ -98,6 +122,22 @@ const FAQS: { q: string; a: string }[] = [
   },
 ];
 
+/* Answers may hold one [label](/path) link. The page shows a real link, the structured data plain text. */
+const FAQ_LINK = /\[([^\]]+)\]\(([^)]+)\)/;
+const plainAnswer = (a: string) => a.replace(FAQ_LINK, "$1");
+function Answer({ text }: { text: string }) {
+  const m = FAQ_LINK.exec(text);
+  if (!m) return <>{text}</>;
+  const [whole, label, href] = m;
+  return (
+    <>
+      {text.slice(0, m.index)}
+      <a href={href} data-umami-event="faq_link" data-umami-event-to={href.split("/").pop()}>{label}</a>
+      {text.slice(m.index + whole.length)}
+    </>
+  );
+}
+
 function FAQ() {
   const schema = {
     "@context": "https://schema.org",
@@ -105,7 +145,7 @@ function FAQ() {
     mainEntity: FAQS.map(({ q, a }) => ({
       "@type": "Question",
       name: q,
-      acceptedAnswer: { "@type": "Answer", text: a },
+      acceptedAnswer: { "@type": "Answer", text: plainAnswer(a) },
     })),
   };
   return (
@@ -117,7 +157,7 @@ function FAQ() {
           {FAQS.map(({ q, a }) => (
             <details key={q}>
               <summary data-umami-event="faq_click" data-umami-event-question={q}>{q}</summary>
-              <p>{a}</p>
+              <p><Answer text={a} /></p>
             </details>
           ))}
         </div>

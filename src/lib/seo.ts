@@ -13,7 +13,7 @@ export const PAGE_META: Record<string, PageMeta> = {
   "/contact": {
     title: "Contact Tonify | Free Trial or Free Sample for Agencies",
     description:
-      "Message Tonify on WhatsApp or email, book a demo, start a free trial or ask for a free sample made from one client recording.",
+      "Message Tonify on WhatsApp or email, ask for a demo, start a free trial or get a free sample made from one client recording.",
   },
   "/privacy": {
     title: "Privacy Policy | Tonify AI Content Repurposing for Agencies",

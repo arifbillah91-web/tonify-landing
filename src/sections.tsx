@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import {
-  DEMO_URL, EMAIL_URL, INSTAGRAM_DM_URL, INSTAGRAM_HANDLE, SAMPLE_URL, TRIAL_URL, track,
+  DEMO_URL, EMAIL_URL, INSTAGRAM_DM_URL, INSTAGRAM_HANDLE, SAMPLE_URL, TRIAL_URL, track, trackNow,
 } from "@/lib/contact";
 
 /* ------------------------------------------------------------------ */
@@ -97,6 +98,10 @@ const TEXT: Record<Tab, (p: { full?: boolean }) => JSX.Element> = {
   newsletter: NewsletterText,
 };
 
+const PlayIcon = () => (
+  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor" /></svg>
+);
+
 /* Bar heights for the recording strip. Drawn, not measured. */
 const WAVE = [22, 40, 64, 38, 80, 54, 30, 18, 46, 72, 92, 60, 34, 50, 28, 14, 20, 58, 84, 66, 42, 76, 36, 24, 52, 88, 70, 44, 30, 62, 40, 18, 12, 48, 74, 56, 90, 64, 38, 26, 44, 68, 34, 20, 54, 78, 46, 28];
 
@@ -104,7 +109,7 @@ export const OtherWays = ({ location }: { location: string }) => (
   <>
     <a href={SAMPLE_URL} {...track("whatsapp_click", location)}>Get a free sample first</a>,{" "}
     <a href={EMAIL_URL} {...track("email_click", location)}>email us</a> or{" "}
-    <a href={DEMO_URL} {...track("demo_click", location)}>book a demo</a>
+    <a href={DEMO_URL} {...track("demo_click", location)}>ask for a demo</a>
   </>
 );
 
@@ -117,8 +122,7 @@ function Desk() {
     <div className="desk">
       <div className="tape">
         <div className="tape-head">
-          <span>Our own recording</span>
-          <span>1:38</span>
+          <span>From a 98-second recording</span>
         </div>
         <div className="tape-wave" aria-hidden="true">
           {WAVE.map((h, i) => <i key={i} style={{ height: `${h}%` }} />)}
@@ -126,6 +130,9 @@ function Desk() {
         <p className="tape-text">
           “I built <Fix heard="25" right="Tonify" /> for agencies. They record their client, upload their recordings…”
         </p>
+        <button type="button" className="tape-play" onClick={() => window.dispatchEvent(new Event(PLAY_REEL))}>
+          <PlayIcon />Hear it, 0:52
+        </button>
       </div>
 
       <div className="stack">
@@ -176,36 +183,81 @@ export function Hero() {
 
 /* ------------------------------------------------------------------ */
 
-const focusOnMount = (el: HTMLVideoElement | null) => el?.focus();
+/* The hero button asks the reel to play through this event, so the two sections stay independent. */
+const PLAY_REEL = "tonify:play-reel";
 
-/** Our founder's reel. Nothing but the still image loads until someone presses play. */
+/** Words as shown in the reel's own captions. Update this if the video changes. */
+const REEL_TRANSCRIPT = [
+  "Today something surprised me about my own product. I built Tonify for agencies. They record their client, upload the recording, and Tonify writes the content in that client's voice.",
+  "Then it hit me. Why not? I can use Tonify for my own marketing. I just talk and it writes my post. I built this thing. I never thought of using it for myself.",
+  "Their clients are too busy. A founder will not sit down and write a LinkedIn post every week, but ask the founder one good question and they will talk for ten minutes.",
+  "The hard part is turning it into a post that still sounds like them. That is the problem I want Tonify to solve. If it doesn't sound like me, I will know before any customer does.",
+  "If you run an agency, how do you get busy clients to share their stories?",
+];
+
+/** Our founder's reel. Nothing but the still image loads until someone asks to play it. */
 function Reel() {
-  const [playing, setPlaying] = useState(false);
+  const [open, setOpen] = useState(false);
+  const video = useRef<HTMLVideoElement>(null);
+  const from = useRef<"hero" | "reel">("reel");
+  const sent = useRef({ play: false, finished: false });
+
+  const start = (source: "hero" | "reel") => {
+    if (!sent.current.play) from.current = source;
+    // Mount the video inside the click itself, otherwise Safari may refuse to play it with sound.
+    flushSync(() => setOpen(true));
+    const el = video.current;
+    if (!el) return;
+    el.focus({ preventScroll: true });
+    if (source === "hero") el.scrollIntoView({ block: "center" });
+    el.play().catch(() => { /* blocked by the browser: the controls are there */ });
+  };
+
+  useEffect(() => {
+    const onAsk = () => start("hero");
+    window.addEventListener(PLAY_REEL, onAsk);
+    return () => window.removeEventListener(PLAY_REEL, onAsk);
+  }, []);
+
+  // One of each per page view, so pausing, seeking or replaying never counts twice.
+  const report = (kind: "play" | "finished") => {
+    if (sent.current[kind]) return;
+    sent.current[kind] = true;
+    trackNow(`reel_${kind}`, { location: from.current });
+  };
+
   return (
-    <figure className="reel">
-      {playing ? (
-        <video
-          src="/video/founder-reel.mp4"
-          poster="/video/founder-reel.jpg"
-          width={720}
-          height={900}
-          controls
-          autoPlay
-          playsInline
-          ref={focusOnMount}
-          aria-label="Our founder's reel about Tonify, 52 seconds, with captions"
-        />
-      ) : (
-        <button type="button" onClick={() => setPlaying(true)} aria-label="Play our founder's reel, 52 seconds, with sound and captions" {...track("reel_play", "sample")}>
-          <img src="/video/founder-reel.jpg" alt="" width={720} height={900} loading="lazy" decoding="async" />
-          <span className="reel-play" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="20" height="20"><path d="M7 4.5v15l12-7.5z" fill="currentColor" /></svg>
-            Play, 0:52
-          </span>
-        </button>
-      )}
-      <figcaption>Hear it in his own voice. This is the reel we made from the same recording, cut down to 52 seconds.</figcaption>
-    </figure>
+    <div className="reel" id="reel">
+      <figure>
+        {open ? (
+          <video
+            ref={video}
+            src="/video/founder-reel.mp4"
+            poster="/video/founder-reel.jpg"
+            width={720}
+            height={900}
+            controls
+            playsInline
+            tabIndex={0}
+            onPlaying={() => report("play")}
+            onEnded={() => report("finished")}
+            aria-label="Our founder's reel about Tonify, 52 seconds, with captions"
+          />
+        ) : (
+          <button type="button" onClick={() => start("reel")} aria-label="Play, 0:52. Our founder's reel, with sound and captions">
+            <img src="/video/founder-reel.jpg" alt="" width={720} height={900} loading="lazy" decoding="async" />
+            <span className="reel-play" aria-hidden="true"><PlayIcon />Play, 0:52</span>
+          </button>
+        )}
+        <figcaption>
+          The reel we made from the same recording, cut down to 52 seconds. We lowered the pitch of his voice and added music.
+        </figcaption>
+      </figure>
+      <details className="reel-text">
+        <summary>Read the transcript</summary>
+        {REEL_TRANSCRIPT.map((line) => <p key={line}>{line}</p>)}
+      </details>
+    </div>
   );
 }
 
@@ -445,7 +497,7 @@ export function Pricing() {
           <a className="btn-line" href={SAMPLE_URL} {...track("whatsapp_click", "pricing")}>Message us on WhatsApp</a>
           <p className="fine">
             <a href={EMAIL_URL} {...track("email_click", "pricing")}>Email us</a>,{" "}
-            <a href={DEMO_URL} {...track("demo_click", "pricing")}>book a demo</a> or DM{" "}
+            <a href={DEMO_URL} {...track("demo_click", "pricing")}>ask for a demo</a> or DM{" "}
             <a href={INSTAGRAM_DM_URL} {...track("instagram_click", "pricing")}>@{INSTAGRAM_HANDLE}</a>. We open a limited
             number of new trials each day.
           </p>

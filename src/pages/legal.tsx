@@ -169,7 +169,7 @@ export function ContactPage() {
           <div style={{ color: "#d1d5db" }}>{CONTACT_EMAIL}</div>
         </a>
         <a href={DEMO_URL} {...track("demo_click", "contact_page")} style={card}>
-          <div style={{ color: "#fbbf24", fontWeight: 600, marginBottom: 4 }}>Book a demo</div>
+          <div style={{ color: "#fbbf24", fontWeight: 600, marginBottom: 4 }}>Ask for a demo</div>
           <div style={{ color: "#d1d5db" }}>Email us two or three times that suit you</div>
         </a>
         <a href={INSTAGRAM_DM_URL} {...track("instagram_click", "contact_page")} style={card}>
