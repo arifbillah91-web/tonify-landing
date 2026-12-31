@@ -54,7 +54,7 @@ function Navbar() {
 const FAQS: { q: string; a: string }[] = [
   {
     q: "What does Tonify do?",
-    a: "Tonify is an AI content repurposing tool for marketing agencies. You upload a client recording, such as a call, interview or podcast, and get a LinkedIn post, an Instagram reel script with a caption, and a newsletter, written in that client's voice.",
+    a: "Tonify AI is an AI content repurposing tool for marketing agencies. You upload a client recording, such as a call, interview or podcast, and get a LinkedIn post, an Instagram reel script with a caption, and a newsletter, written in that client's voice.",
   },
   {
     q: "Will it actually sound like my client?",
@@ -184,7 +184,7 @@ function Footer() {
   return (
     <footer className="foot">
       <div className="wrap">
-        <span>© 2026 Tonify, a <a href="https://fusiontech.com.pk" target="_blank" rel="noopener">FusionTech</a> product</span>
+        <span>© 2026 Tonify AI, a <a href="https://fusiontech.com.pk" target="_blank" rel="noopener">FusionTech</a> product</span>
         <div>
           <a href="/blog">Blog</a>
           <a href="/privacy">Privacy</a>

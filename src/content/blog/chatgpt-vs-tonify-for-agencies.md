@@ -1,6 +1,6 @@
 ---
 title: ChatGPT vs Tonify for Agencies: When a General AI Is Enough (and When It Isn't)
-seoTitle: ChatGPT vs Tonify for Agencies: Honest Comparison
+seoTitle: ChatGPT vs Tonify for Agencies, Compared
 description: What ChatGPT does well for agencies, where client voice starts to slip, and when a tool built for client recordings, like Tonify, is worth it.
 date: 2026-12-28
 updated: 2026-12-30

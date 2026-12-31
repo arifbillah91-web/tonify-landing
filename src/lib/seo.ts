@@ -6,12 +6,12 @@ export type PageMeta = { title: string; description: string };
 
 export const PAGE_META: Record<string, PageMeta> = {
   "/": {
-    title: "AI Content Repurposing Tool for Marketing Agencies | Tonify",
+    title: "AI Content Repurposing for Marketing Agencies | Tonify AI",
     description:
       "Turn client calls and interviews into LinkedIn posts, reel scripts and newsletters in each client's voice. 14-day free trial for agencies, no card.",
   },
   "/contact": {
-    title: "Contact Tonify | Free Trial or Free Sample for Agencies",
+    title: "Contact Tonify AI | Free Trial or Free Sample",
     description:
       "Message Tonify on WhatsApp or email, ask for a demo, start a free trial or get a free sample made from one client recording.",
   },
@@ -28,17 +28,17 @@ export const PAGE_META: Record<string, PageMeta> = {
 };
 
 export const NOT_FOUND_META: PageMeta = {
-  title: "Page Not Found | Tonify",
+  title: "Page Not Found | Tonify AI",
   description: "This page doesn't exist. Visit the Tonify homepage or message us on WhatsApp for a free AI content sample for your agency.",
 };
 
 PAGE_META["/blog"] = {
-  title: "Blog | Tonify — Content Playbooks for Marketing Agencies",
+  title: "Blog | Tonify AI: Content Playbooks for Agencies",
   description:
     "Practical guides for agencies writing content for clients: voice profiles, turning client calls into posts, and keeping each client's voice.",
 };
 for (const post of POSTS) {
-  PAGE_META[`/blog/${post.slug}`] = { title: `${post.seoTitle} | Tonify`, description: post.description };
+  PAGE_META[`/blog/${post.slug}`] = { title: `${post.seoTitle} | Tonify AI`, description: post.description };
 }
 
 export const ROUTES = Object.keys(PAGE_META);
@@ -47,7 +47,7 @@ export const ROUTES = Object.keys(PAGE_META);
 // Update the date here when you change a page's text. Articles use their own
 // `updated` (or `date`) header, so new posts need nothing here.
 const PAGE_UPDATED: Record<string, string> = {
-  "/": "2026-12-30",
+  "/": "2026-12-31",
   "/contact": "2026-12-30",
   "/privacy": "2026-12-30",
   "/terms": "2026-12-30",
