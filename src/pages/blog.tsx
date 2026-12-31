@@ -62,7 +62,7 @@ export function BlogPostPage({ slug }: { slug: string }) {
     headline: post.title,
     description: post.description,
     datePublished: post.date,
-    dateModified: post.date,
+    dateModified: post.updated,
     mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
     author: { "@type": "Organization", name: "Tonify", url: `${SITE_URL}/` },
     publisher: { "@id": `${SITE_URL}/#org` },
