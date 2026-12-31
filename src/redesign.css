@@ -40,8 +40,9 @@ main:focus { outline: none; }
 .nav .btn { color: #000; }
 .nav > div { display: flex; align-items: center; gap: 24px; }
 .brand { display: flex; align-items: center; gap: 10px; }
-.brand span { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; color: #fff; }
-@media (max-width: 520px) { .nav-blog { display: none; } .nav > div { gap: 14px; } .brand { gap: 6px; } .brand svg { width: 30px; } .btn-small { padding: 0 12px; font-size: 14px; } }
+.brand span { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; color: #fff; white-space: nowrap; }
+.brand em { font-style: normal; color: #f59e0b; }
+@media (max-width: 520px) { .nav-blog { display: none; } .nav > div { gap: 14px; } .brand { gap: 6px; } .brand svg { width: 30px; } .brand span { font-size: 18px; } .btn-small { padding: 0 12px; font-size: 14px; } }
 
 /* Hero */
 main > .hero { padding: 116px 0 88px; overflow: hidden; }
