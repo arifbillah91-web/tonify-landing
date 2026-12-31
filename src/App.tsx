@@ -10,7 +10,7 @@ const TonifyLogo = () => (
         <stop offset="0%" stopColor="#fbbf24" stopOpacity="1"/>
         <stop offset="100%" stopColor="#d97706" stopOpacity="0"/>
       </radialGradient>
-      <filter id="glow">
+      <filter id="glow" x="-150%" y="-150%" width="400%" height="400%">
         <feGaussianBlur stdDeviation="1.5" result="b"/>
         <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
       </filter>
