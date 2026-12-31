@@ -7,7 +7,7 @@ import { pathToFileURL } from "node:url";
 
 const root = process.cwd();
 const dist = path.join(root, "dist");
-const { render, NOT_FOUND_META, PAGE_META, ROUTES, SITE_URL } = await import(
+const { render, NOT_FOUND_META, PAGE_META, ROUTES, SITE_URL, lastModified, articleMeta } = await import(
   pathToFileURL(path.join(root, "dist-ssr/entry-server.js")).href
 );
 
@@ -32,6 +32,15 @@ for (const route of ROUTES) {
   html = setMeta(html, "property", "og:url", url);
   html = setMeta(html, "name", "twitter:title", title);
   html = setMeta(html, "name", "twitter:description", description);
+  const article = articleMeta(route);
+  if (article) {
+    html = setMeta(html, "property", "og:type", "article");
+    html = html.replace(
+      /(<meta property="og:type" content="article" \/>)/,
+      `$1\n    <meta property="article:published_time" content="${article.published}" />\n    <meta property="article:modified_time" content="${article.modified}" />`,
+    );
+    if (!html.includes("article:published_time")) throw new Error(`article meta not set for ${route}`);
+  }
   html = html.replace('<div id="root"></div>', `<div id="root">${render(route)}</div>`);
   if (!html.includes(`<title>${esc(title)}</title>`)) throw new Error(`title not set for ${route}`);
 
@@ -56,10 +65,10 @@ for (const route of ROUTES) {
 
 // Sitemap: generated from the same route list, so new blog posts are included automatically.
 {
-  const today = new Date().toISOString().slice(0, 10);
+  // lastmod = when the page's content last changed, not the build date.
   const urls = ROUTES.map((r) => {
     const loc = r === "/" ? `${SITE_URL}/` : `${SITE_URL}${r}`;
-    return `  <url><loc>${loc}</loc><lastmod>${today}</lastmod></url>`;
+    return `  <url><loc>${loc}</loc><lastmod>${lastModified(r)}</lastmod></url>`;
   }).join("\n");
   fs.writeFileSync(
     path.join(dist, "sitemap.xml"),

@@ -1,6 +1,7 @@
 ---
 title: 25 Questions to Ask Clients to Get Real Content Out of Them
-description: The questions agencies can ask in a client content call to get stories, opinions and examples, plus the follow-up prompts that turn short answers into posts.
+seoTitle: 25 Questions to Ask Clients for Content
+description: Questions to ask in a client content call to get stories, opinions and examples, plus follow-up prompts that turn short answers into posts.
 date: 2026-12-23
 keywords: questions to ask clients for content, content interview questions, client content interview
 readTime: 7 min read

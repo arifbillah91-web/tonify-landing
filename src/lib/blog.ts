@@ -1,11 +1,15 @@
 // Blog posts live as Markdown files in src/content/blog/*.md
 // Each file starts with a small header between --- lines:
 //   title, description, date (YYYY-MM-DD), keywords, readTime
+//   optional: seoTitle (shorter title for Google, under ~52 characters; the page heading keeps `title`)
+//   optional: updated (YYYY-MM-DD, when the article was last changed; used in the sitemap)
 import { marked } from "marked";
 
 export type Post = {
   slug: string;
   title: string;
+  seoTitle: string;
+  updated: string;
   description: string;
   date: string;
   keywords: string;
@@ -30,6 +34,8 @@ function parse(path: string, raw: string): Post {
   return {
     slug,
     title: meta.title,
+    seoTitle: meta.seoTitle || meta.title,
+    updated: meta.updated || meta.date,
     description: meta.description,
     date: meta.date,
     keywords: meta.keywords ?? "",
