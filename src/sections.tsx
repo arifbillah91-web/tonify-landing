@@ -165,7 +165,7 @@ export function Hero() {
         <div className="hero-copy">
           <h1>It sounds like your client because they said it.</h1>
           <p className="lede">
-            Upload a client call, interview or voice note. Tonify writes the LinkedIn post, the Instagram reel script and
+            Upload a client call, interview or voice note. Tonify AI writes the LinkedIn post, the Instagram reel script and
             the newsletter in that client's voice.<span className="wide"> Built for agencies that write for many clients.</span>
           </p>
           <div className="actions">

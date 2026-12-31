@@ -49,7 +49,7 @@ export function PrivacyPage() {
   return (
     <LegalLayout title="Privacy Policy">
       <p>
-        Tonify is an AI content tool for marketing agencies. This page explains what information we
+        Tonify AI is an AI content tool for marketing agencies. This page explains what information we
         collect on this website and in the Tonify app, and how we use it.
       </p>
 

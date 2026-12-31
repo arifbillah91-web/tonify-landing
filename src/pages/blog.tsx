@@ -64,7 +64,7 @@ export function BlogPostPage({ slug }: { slug: string }) {
     datePublished: post.date,
     dateModified: post.updated,
     mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
-    author: { "@type": "Organization", name: "Tonify", url: `${SITE_URL}/` },
+    author: { "@type": "Organization", name: "Tonify AI", url: `${SITE_URL}/` },
     publisher: { "@id": `${SITE_URL}/#org` },
     image: `${SITE_URL}/og-image.jpg`,
     keywords: post.keywords,
@@ -90,7 +90,7 @@ export function BlogPostPage({ slug }: { slug: string }) {
           {post.title}
         </h1>
         <div style={{ color: "#6b7280", fontSize: 14, marginBottom: 40 }}>
-          Tonify team · {formatDate(post.date)}
+          Tonify AI team · {formatDate(post.date)}
           {post.readTime ? ` · ${post.readTime}` : ""}
         </div>
 
