@@ -13,13 +13,13 @@ import {
 
 const LAST_UPDATED = "30 December 2026";
 
-function LegalLayout({ title, children, showUpdated = true }: { title: string; children: ReactNode; showUpdated?: boolean }) {
+function LegalLayout({ title, children, showUpdated = true, updated = LAST_UPDATED }: { title: string; children: ReactNode; showUpdated?: boolean; updated?: string }) {
   return (
     <main id="content" tabIndex={-1} style={{ background: "#000", minHeight: "100vh", padding: "120px 24px 80px" }}>
       <article style={{ maxWidth: 720, margin: "0 auto", color: "#d1d5db", fontSize: 15, lineHeight: 1.75 }}>
         <h1 style={{ color: "#fff", fontSize: "clamp(28px,4vw,40px)", fontWeight: 700, letterSpacing: "-0.03em", marginBottom: 8 }}>{title}</h1>
         {showUpdated ? (
-          <p style={{ color: "#6b7280", fontSize: 13, marginBottom: 40 }}>Last updated: {LAST_UPDATED}</p>
+          <p style={{ color: "#6b7280", fontSize: 13, marginBottom: 40 }}>Last updated: {updated}</p>
         ) : (
           <div style={{ marginBottom: 32 }} />
         )}
@@ -101,7 +101,7 @@ export function PrivacyPage() {
 
 export function TermsPage() {
   return (
-    <LegalLayout title="Terms of Use">
+    <LegalLayout title="Terms of Use" updated="1 January 2027">
       <p>
         By using this website, signing up for the Tonify app or sending us material for a sample, you
         agree to these terms.
@@ -126,7 +126,11 @@ export function TermsPage() {
       </ul>
 
       <h2 style={h2}>Pricing</h2>
-      <p>Pricing is agreed with each agency in writing and invoiced directly before any paid use begins.</p>
+      <p>
+        Plan prices are shown on our <a href="/#pricing" style={{ color: "#f59e0b" }}>pricing section</a>, in US dollars. We invoice you
+        directly before any paid use begins. Plans are monthly and you can cancel at any time. Plan
+        minutes reset each month and do not roll over. Extra minutes last 90 days.
+      </p>
 
       <h2 style={h2}>The service</h2>
       <p>

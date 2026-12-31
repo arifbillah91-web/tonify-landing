@@ -23,7 +23,7 @@ export const PAGE_META: Record<string, PageMeta> = {
   "/terms": {
     title: "Terms of Use | Tonify AI Content Repurposing for Agencies",
     description:
-      "Terms for using Tonify: the free trial, free samples, who owns the content, pricing agreed in writing, and reviewing AI drafts before publishing.",
+      "Terms for using Tonify: the free trial, free samples, who owns the content, plans and billing, and reviewing AI drafts before publishing.",
   },
 };
 
@@ -47,10 +47,10 @@ export const ROUTES = Object.keys(PAGE_META);
 // Update the date here when you change a page's text. Articles use their own
 // `updated` (or `date`) header, so new posts need nothing here.
 const PAGE_UPDATED: Record<string, string> = {
-  "/": "2026-12-31",
+  "/": "2027-01-01",
   "/contact": "2026-12-30",
   "/privacy": "2026-12-30",
-  "/terms": "2026-12-30",
+  "/terms": "2027-01-01",
 };
 
 export function lastModified(route: string): string {
