@@ -43,6 +43,7 @@ function Navbar() {
     <nav className="nav" aria-label="Main">
       <a href="/" className="brand" aria-label="Tonify AI home"><TonifyLogo /><span>Tonify <em>AI</em></span></a>
       <div>
+        <a href="/#pricing" className="nav-blog">Pricing</a>
         <a href="/blog" className="nav-blog">Blog</a>
         <a href={LOGIN_URL} {...track("login_click", "navbar")}>Log in</a>
         <a href={TRIAL_URL} {...track("trial_click", "navbar")} className="btn btn-small">Start free trial</a>
@@ -187,6 +188,7 @@ function Footer() {
       <div className="wrap">
         <span>© 2026 Tonify AI, a <a href="https://fusiontech.com.pk" target="_blank" rel="noopener">FusionTech</a> product</span>
         <div>
+          <a href="/#pricing">Pricing</a>
           <a href="/blog">Blog</a>
           <a href="/privacy">Privacy</a>
           <a href="/terms">Terms</a>
