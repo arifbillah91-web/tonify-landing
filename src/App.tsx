@@ -40,7 +40,7 @@ function Navbar() {
     <>
     <a className="skip" href="#content">Skip to content</a>
     <nav className="nav" aria-label="Main">
-      <a href="/" className="brand"><TonifyLogo /><span>Tonify</span></a>
+      <a href="/" className="brand" aria-label="Tonify AI home"><TonifyLogo /><span>Tonify <em>AI</em></span></a>
       <div>
         <a href="/blog" className="nav-blog">Blog</a>
         <a href={LOGIN_URL} {...track("login_click", "navbar")}>Log in</a>
