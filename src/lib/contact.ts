@@ -17,6 +17,17 @@ export const DEMO_URL = mailto(
   "Tonify demo request",
   "Hi Tonify, I'd like to ask for a demo.\n\nAgency name:\nTime zone:\nTwo or three times that suit me:"
 );
+export const PRO_EMAIL_URL = mailto(
+  "Tonify Pro plan",
+  "Hi Tonify, I'd like to talk about the Pro plan ($129/month).\n\nAgency name:\nNumber of clients:"
+);
+export const YEARLY_EMAIL_URL = mailto(
+  "Tonify yearly plan",
+  "Hi Tonify, I'd like to pay yearly.\n\nAgency name:\nPlan (Starter, Agency or Pro):"
+);
+export const PRICING_WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+  "Hi Tonify, I have a question about your plans."
+)}`;
 
 export const INSTAGRAM_HANDLE = "tonifyai";
 export const INSTAGRAM_URL = `https://instagram.com/${INSTAGRAM_HANDLE}`;

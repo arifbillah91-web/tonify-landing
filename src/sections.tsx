@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import {
-  DEMO_URL, EMAIL_URL, INSTAGRAM_DM_URL, INSTAGRAM_HANDLE, SAMPLE_URL, TRIAL_URL, track, trackNow,
+  DEMO_URL, EMAIL_URL, SAMPLE_URL, TRIAL_URL, track, trackNow,
 } from "@/lib/contact";
 
 /* ------------------------------------------------------------------ */
@@ -474,34 +474,6 @@ export function ComingSoon() {
         <ul>
           {SOON.map(([t, d]) => <li key={t}><h3>{t}</h3><p>{d}</p></li>)}
         </ul>
-      </div>
-    </section>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-
-export function Pricing() {
-  return (
-    <section id="pricing" className="light">
-      <div className="wrap price-in">
-        <div>
-          <h2>Founding agency pricing: talk to us</h2>
-          <p className="intro">
-            We're agreeing prices with our first agencies one by one, in USD, and we invoice you directly. You deal with the
-            founder, who will also help you set up your first client profiles.
-          </p>
-        </div>
-        <div className="price-actions">
-          <a className="btn btn-dark" href={TRIAL_URL} {...track("trial_click", "pricing")}>Start free trial</a>
-          <a className="btn-line" href={SAMPLE_URL} {...track("whatsapp_click", "pricing")}>Message us on WhatsApp</a>
-          <p className="fine">
-            <a href={EMAIL_URL} {...track("email_click", "pricing")}>Email us</a>,{" "}
-            <a href={DEMO_URL} {...track("demo_click", "pricing")}>ask for a demo</a> or DM{" "}
-            <a href={INSTAGRAM_DM_URL} {...track("instagram_click", "pricing")}>@{INSTAGRAM_HANDLE}</a>. We open a limited
-            number of new trials each day.
-          </p>
-        </div>
       </div>
     </section>
   );

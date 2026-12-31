@@ -1,6 +1,7 @@
 import { INSTAGRAM_DM_URL, INSTAGRAM_HANDLE, LOGIN_URL, TRIAL_URL, track } from "@/lib/contact";
 import { ContactPage, NotFoundPage, PrivacyPage, TermsPage } from "@/pages/legal";
-import { ComingSoon, Dashboard, Hero, HowItWorks, OtherWays, Pricing, Sample, Terms, Voice } from "@/sections";
+import { ComingSoon, Dashboard, Hero, HowItWorks, OtherWays, Sample, Terms, Voice } from "@/sections";
+import { PRICE_ANSWER, PRICING_FAQS, Pricing } from "@/pricing";
 import { BlogIndex, BlogPostPage } from "@/pages/blog";
 
 const TonifyLogo = () => (
@@ -114,7 +115,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "How much does it cost after the trial?",
-    a: "We're agreeing founding agency prices one by one, in USD, and we invoice you directly. There is no card checkout yet. Message us on WhatsApp or by email.",
+    a: PRICE_ANSWER,
   },
   {
     q: "What happens to my clients' recordings?",
@@ -142,7 +143,7 @@ function FAQ() {
   const schema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: FAQS.map(({ q, a }) => ({
+    mainEntity: [...FAQS, ...PRICING_FAQS].map(({ q, a }) => ({
       "@type": "Question",
       name: q,
       acceptedAnswer: { "@type": "Answer", text: plainAnswer(a) },

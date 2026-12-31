@@ -217,10 +217,43 @@ main > .amber { background: var(--amber); color: #000; }
 
 /* Pricing */
 main > #pricing { padding: clamp(64px, 7vw, 96px) 0; }
-.price-in { display: grid; gap: 36px; align-items: end; }
-.price-actions { display: grid; gap: 12px; }
-.price-actions .fine { margin-top: 6px; }
-@media (min-width: 920px) { .price-in { grid-template-columns: 1.6fr 1fr; gap: 88px; } }
+#pricing .price-usd { margin-top: 10px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.plans { display: grid; gap: 16px; margin-top: 44px; }
+.plan { display: flex; flex-direction: column; padding: 28px 24px; background: var(--sheet); color: #161615; }
+.plan-agency { background: var(--amber); color: #000; }
+.plan-name { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.plan h3 { font-size: 24px; }
+.plan-name span { padding: 4px 10px; background: #000; color: #fff; font-size: 14px; font-weight: 600; }
+.plan-tag { margin-top: 4px; font-size: 16.5px; }
+.plan-price { margin-top: 20px; font-size: 17px; }
+.plan-price strong { font-size: 56px; font-weight: 700; line-height: 1; letter-spacing: -0.04em; margin-right: 3px; }
+.plan ul { list-style: none; margin: 20px 0 28px; }
+.plan li { padding: 11px 0; border-top: 1px solid rgba(0, 0, 0, .16); font-size: 16.5px; line-height: 1.45; }
+.plan .btn, .plan .btn-line { margin-top: auto; }
+.plan-grid a { text-decoration: underline; text-underline-offset: 3px; }
+.plan a:focus-visible, .yearly a:focus-visible, .grid-scroll:focus-visible, .price-faq summary:focus-visible { outline: 3px solid #000; outline-offset: 3px; }
+.yearly { margin: 28px 0 6px; font-size: 18px; font-weight: 500; color: #161615; }
+.yearly a { text-decoration: underline; text-underline-offset: 4px; }
+main .grid-title { margin: 72px 0 20px; font-size: clamp(26px, 2.6vw, 34px); letter-spacing: -0.025em; color: #000; }
+.grid-scroll { position: relative; overflow-x: auto; background: var(--sheet); }
+.plan-grid { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 16px; line-height: 1.4; color: #161615; }
+.plan-grid th, .plan-grid td { padding: 13px 16px; border-top: 1px solid #deded9; text-align: left; vertical-align: top; font-weight: 400; }
+.plan-grid thead th { border-top: 0; font-size: 18px; font-weight: 600; }
+.plan-grid th:first-child { position: sticky; left: 0; width: 40%; background: var(--sheet); }
+.plan-grid .grid-group th { padding-top: 30px; font-size: 17px; font-weight: 600; }
+.plan-grid .grid-group span { position: sticky; left: 16px; }
+.tick { font-weight: 700; }
+.cross, .later { color: #6b6b66; }
+.price-faq { max-width: 760px; }
+.price-faq details, .price-faq details:last-child { border-color: #c6c6c1; }
+.price-faq summary { color: #161615; }
+.price-faq summary:hover { color: #000; text-decoration: underline; text-underline-offset: 4px; }
+.price-faq summary::after { color: #161615; }
+.price-faq details p { color: #3b3b37; }
+#pricing .price-more { margin-top: 20px; }
+@media (max-width: 620px) { .plan-grid { min-width: 560px; font-size: 15px; } .plan-grid th, .plan-grid td { padding: 12px; } .plan-grid th:first-child { width: 170px; min-width: 170px; border-right: 1px solid #deded9; } .plan-grid .grid-group th { border-right: 0; } .plan-grid .grid-group span { left: 12px; } }
+@media (min-width: 920px) { .plans { grid-template-columns: repeat(3, 1fr); } }
 
 /* FAQ */
 .faq-in { display: grid; gap: 40px; }
