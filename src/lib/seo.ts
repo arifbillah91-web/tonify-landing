@@ -35,13 +35,38 @@ export const NOT_FOUND_META: PageMeta = {
 PAGE_META["/blog"] = {
   title: "Blog | Tonify — Content Playbooks for Marketing Agencies",
   description:
-    "Practical guides for agencies that create content for clients: voice profiles, turning client calls into posts, and keeping every client sounding like themselves.",
+    "Practical guides for agencies writing content for clients: voice profiles, turning client calls into posts, and keeping each client's voice.",
 };
 for (const post of POSTS) {
-  PAGE_META[`/blog/${post.slug}`] = { title: `${post.title} | Tonify`, description: post.description };
+  PAGE_META[`/blog/${post.slug}`] = { title: `${post.seoTitle} | Tonify`, description: post.description };
 }
 
 export const ROUTES = Object.keys(PAGE_META);
+
+// Sitemap <lastmod>: the date a page's content last really changed.
+// Update the date here when you change a page's text. Articles use their own
+// `updated` (or `date`) header, so new posts need nothing here.
+const PAGE_UPDATED: Record<string, string> = {
+  "/": "2026-12-30",
+  "/contact": "2026-12-30",
+  "/privacy": "2026-12-30",
+  "/terms": "2026-12-30",
+};
+
+export function lastModified(route: string): string {
+  const post = POSTS.find((p) => `/blog/${p.slug}` === route);
+  if (post) return post.updated;
+  if (route === "/blog") return POSTS.reduce((max, p) => (p.updated > max ? p.updated : max), "2026-12-23");
+  const d = PAGE_UPDATED[route];
+  if (!d) throw new Error(`No lastmod date for ${route}: add it to PAGE_UPDATED in src/lib/seo.ts`);
+  return d;
+}
+
+// Articles get og:type "article" and a published date for link previews and search engines.
+export function articleMeta(route: string): { published: string; modified: string } | null {
+  const post = POSTS.find((p) => `/blog/${p.slug}` === route);
+  return post ? { published: post.date, modified: post.updated } : null;
+}
 
 export function normalizePath(pathname: string): string {
   const p = pathname.replace(/\.html$/, "").replace(/\/+$/, "");

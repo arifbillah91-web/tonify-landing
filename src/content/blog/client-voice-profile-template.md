@@ -1,6 +1,7 @@
 ---
 title: The Client Voice Profile: A Template Agencies Can Copy
-description: A one-page voice profile that keeps every client sounding like themselves, whoever on your team is writing. Includes a copy-and-paste template and how to fill it in from one call.
+seoTitle: Client Voice Profile Template for Agencies
+description: A one-page voice profile that keeps every client sounding like themselves, whoever writes. Copy-and-paste template, filled in from one call.
 date: 2026-12-23
 keywords: client voice profile template, brand voice template for clients, agency content process
 readTime: 8 min read

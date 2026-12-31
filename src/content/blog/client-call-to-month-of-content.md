@@ -1,6 +1,6 @@
 ---
 title: How to Turn One Client Call Into a Month of Content
-description: A practical process for agencies: plan a 30–40 minute client call, record it, and turn it into a month of LinkedIn posts, short video scripts and a newsletter that sound like the client.
+description: Plan a 30–40 minute client call, record it, and turn it into a month of LinkedIn posts, video scripts and a newsletter that sound like the client.
 date: 2026-12-23
 keywords: turn client calls into content, repurpose client interviews into LinkedIn posts, content repurposing for agencies
 readTime: 9 min read
